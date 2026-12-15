@@ -11,6 +11,7 @@ function showPrograms(programs) {
       <p>Level: ${program.level}</p>
       <ul>
         ${program.exercises.map((exercise) => `<li>${exercise}</li>`).join("")}
+        <a class="start-button" href="active-workout.html?id=${program.id}">Start</a>
       </ul>
     </div>
   `).join("");
@@ -18,3 +19,4 @@ function showPrograms(programs) {
 
 const container = document.querySelector(".container");
 container.innerHTML = showPrograms(programs);
+
