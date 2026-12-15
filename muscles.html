@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muscle Analytics | Gym Tracer</title>
+  <link rel="stylesheet" href="muscles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Muscle Analytics</h1>
+      <hr>
+      <p>Sample week &middot; 7&ndash;13 December 2026</p>
+    </header>
+
+    <section>
+      <h2>Sets by muscle</h2>
+      <div class="cards">
+        <a class="card" href="#chest">
+          <h3>Chest</h3>
+          <p><strong>2</strong> sets</p>
+          <span class="blocks" aria-hidden="true"><i></i><i></i></span>
+        </a>
+        <a class="card" href="#back">
+          <h3>Back</h3>
+          <p><strong>5</strong> sets</p>
+          <span class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </a>
+        <a class="card" href="#legs">
+          <h3>Legs</h3>
+          <p><strong>3</strong> sets</p>
+          <span class="blocks" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Set log</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Muscle</th><th scope="col">Exercise</th><th scope="col">Date</th><th scope="col">Sets</th></tr>
+        </thead>
+        <tbody id="chest">
+          <tr><td>Chest</td><td>Bench press</td><td>7 Dec</td><td>2</td></tr>
+        </tbody>
+        <tbody id="back">
+          <tr><td>Back</td><td>Lat pulldown</td><td>9 Dec</td><td>3</td></tr>
+          <tr><td>Back</td><td>Barbell row</td><td>11 Dec</td><td>2</td></tr>
+        </tbody>
+        <tbody id="legs">
+          <tr><td>Legs</td><td>Squat</td><td>11 Dec</td><td>3</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
