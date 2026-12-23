@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise Progress | Gym Tracer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background-color: #0d0d0d;
+      color: #f2f2f2;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main { max-width: 860px; margin: 0 auto; }
+    header { text-align: center; }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: 2px; }
+    hr { width: 70px; border: 2px solid #e50914; margin: 12px auto; }
+    header p { color: #bcbcbc; }
+    section {
+      margin-top: 24px;
+      background-color: #181818;
+      border: 1px solid #303030;
+      border-top: 3px solid #e50914;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    h2 { margin: 0 0 14px; color: #e50914; font-size: 1.3rem; }
+    .row { display: flex; align-items: center; gap: 12px; margin: 14px 0; }
+    .date { width: 65px; color: #bcbcbc; }
+    .track { flex: 1; background-color: #303030; height: 18px; }
+    .bar { background-color: #e50914; height: 18px; }
+    .weight { width: 48px; text-align: right; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 6px; border-bottom: 1px solid #383838; text-align: left; }
+    th { background-color: #242424; }
+    .note { color: #bcbcbc; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>EXERCISE PROGRESS</h1>
+      <hr>
+      <p>Layout preview &middot; Sample data</p>
+    </header>
+
+    <section>
+      <h2>Barbell Row</h2>
+      <p class="note">Weight over time (0&ndash;100 kg)</p>
+      <div class="row">
+        <span class="date">7 Dec</span>
+        <div class="track" aria-hidden="true"><div class="bar" style="width: 50%;"></div></div>
+        <span class="weight">50 kg</span>
+      </div>
+      <div class="row">
+        <span class="date">14 Dec</span>
+        <div class="track" aria-hidden="true"><div class="bar" style="width: 55%;"></div></div>
+        <span class="weight">55 kg</span>
+      </div>
+      <div class="row">
+        <span class="date">21 Dec</span>
+        <div class="track" aria-hidden="true"><div class="bar" style="width: 60%;"></div></div>
+        <span class="weight">60 kg</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Recent results</h2>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Weight</th><th>Reps</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>21 Dec</td><td>60 kg</td><td>8</td></tr>
+          <tr><td>14 Dec</td><td>55 kg</td><td>8</td></tr>
+          <tr><td>7 Dec</td><td>50 kg</td><td>8</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
