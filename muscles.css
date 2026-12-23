@@ -1,0 +1,129 @@
+body {
+  margin: 0;
+  padding: 40px 16px;
+  background-color: #0d0d0d;
+  color: #f2f2f2;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+hr {
+  width: 80px;
+  margin: 12px auto;
+  border: 2px solid #e50914;
+}
+
+header p, .card p {
+  color: #bcbcbc;
+}
+
+section {
+  margin-top: 32px;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 1.3rem;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card {
+  flex: 1 1 180px;
+  padding: 20px;
+  background-color: #181818;
+  border: 1px solid #303030;
+  border-top: 4px solid #e50914;
+  border-radius: 12px;
+  color: #f2f2f2;
+  text-decoration: none;
+}
+
+.card:hover, .card:focus {
+  background-color: #252020;
+  border-color: #e50914;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.card p {
+  margin: 10px 0;
+}
+
+.card strong {
+  font-size: 2.5rem;
+  color: #f2f2f2;
+}
+
+.blocks {
+  display: flex;
+  gap: 5px;
+}
+
+.blocks i {
+  width: 12px;
+  height: 12px;
+  background-color: #e50914;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #181818;
+}
+
+th, td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #383838;
+  text-align: left;
+}
+
+th {
+  background-color: #242424;
+}
+
+tbody:target {
+  background-color: #472025;
+}
+
+.page-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 24px;
+}
+.page-links a {
+  padding: 8px 12px;
+  border: 1px solid #e50914;
+  border-radius: 6px;
+  color: #f2f2f2;
+  text-decoration: none;
+}
+.page-links a:hover, .page-links a[aria-current="page"] {
+  background-color: #e50914;
+  color: white;
+}
+.page-links a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
