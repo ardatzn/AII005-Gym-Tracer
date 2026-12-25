@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Active Workout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="active-workout.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a class="brand" href="my-programs.html">
+        <span class="brand-mark"></span>
+        <span>MY PROGRAMS</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="my-programs.html">My Programs</a>
+        <a class="nav-link active" href="active-workout.html" aria-current="page">
+          Active Workout
+          <span class="live-pill" id="nav-live-badge" hidden>
+            <span class="live-dot"></span>LIVE
+          </span>
+        </a>
+        <a class="nav-link" href="History.html">Workout History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LAUNCHER VIEW (shown when no active session & no ?id= parameter) -->
+    <section class="launcher-view" id="launcher-view" hidden>
+      <div class="launcher-header">
+        <div>
+          <span class="eyebrow">Ready to Train</span>
+          <h1>START A SESSION</h1>
+          <p>Select one of your saved programs or launch an empty freestyle session.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="start-empty-btn">
+          + Start Empty Workout
+        </button>
+      </div>
+      <div class="launcher-grid" id="launcher-grid"></div>
+    </section>
+
+    <!-- ACTIVE SESSION WORKSPACE -->
+    <section class="session-view" id="session-view" hidden>
+      <div class="session-header">
+        <div class="session-identity">
+          <div class="session-badges">
+            <span class="live-indicator"><span class="live-dot"></span>SESSION ACTIVE</span>
+            <span class="level-badge" id="session-level-badge">Custom</span>
+          </div>
+          <h1 id="session-program-name">Workout Session</h1>
+        </div>
+
+        <div class="session-controls">
+          <div class="clock-widget">
+            <span class="clock-label">ELAPSED</span>
+            <span class="clock-value" id="elapsed-clock">00:00:00</span>
+          </div>
+          <button type="button" class="btn btn-ghost" id="timer-toggle-btn">Pause</button>
+          <button type="button" class="btn btn-danger-outline" id="discard-btn">Discard</button>
+          <button type="button" class="btn btn-primary" id="finish-btn">Finish Workout</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-label">Sets Completed</span>
+          <span class="kpi-value" id="kpi-sets">0 / 0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Volume</span>
+          <span class="kpi-value" id="kpi-volume">0 kg</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Exercises</span>
+          <span class="kpi-value" id="kpi-exercises">0</span>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="exercises-column">
+          <div class="exercises-list" id="exercises-container"></div>
+
+          <button type="button" class="btn-add-exercise" id="open-add-exercise-btn">
+            + Add Exercise to Session
+          </button>
+        </div>
+
+        <aside class="rest-sidebar" aria-label="Rest timer">
+          <div class="rest-card">
+            <div class="rest-card-header">
+              <h2>REST TIMER</h2>
+              <span class="rest-status" id="rest-status-text">Ready</span>
+            </div>
+
+            <div class="rest-ring-wrapper">
+              <svg class="rest-ring" viewBox="0 0 180 180" aria-hidden="true">
+                <circle class="rest-ring-bg" cx="90" cy="90" r="78" />
+                <circle class="rest-ring-progress" id="rest-ring-progress" cx="90" cy="90" r="78" />
+              </svg>
+              <div class="rest-ring-center">
+                <span class="rest-time" id="rest-display">01:30</span>
+                <span class="rest-sub">MIN : SEC</span>
+              </div>
+            </div>
+
+            <div class="rest-presets" id="rest-presets">
+              <button type="button" class="preset-btn" data-seconds="60">60s</button>
+              <button type="button" class="preset-btn active" data-seconds="90">90s</button>
+              <button type="button" class="preset-btn" data-seconds="120">2m</button>
+              <button type="button" class="preset-btn" data-seconds="180">3m</button>
+            </div>
+
+            <div class="rest-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="rest-minus-btn">-15s</button>
+              <button type="button" class="btn btn-primary btn-sm" id="rest-play-btn">Start</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="rest-plus-btn">+15s</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="rest-reset-btn">Reset</button>
+            </div>
+
+            <div class="rest-toggles">
+              <label class="toggle-row">
+                <span>Auto-start on completed set</span>
+                <input type="checkbox" id="auto-rest-toggle" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Completion chime</span>
+                <input type="checkbox" id="sound-toggle" checked />
+              </label>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD EXERCISE MODAL -->
+  <div class="modal-backdrop" id="add-exercise-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+      <div class="modal-header">
+        <h2 id="add-modal-title">ADD EXERCISE</h2>
+        <button type="button" class="modal-close" id="close-add-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="add-exercise-form" class="modal-form">
+        <div class="field">
+          <label for="new-ex-name">Exercise Name</label>
+          <input
+            type="text"
+            id="new-ex-name"
+            list="exercises-datalist"
+            placeholder="e.g. Bench Press"
+            autocomplete="off"
+            required
+          />
+          <datalist id="exercises-datalist"></datalist>
+        </div>
+        <div class="field">
+          <label for="new-ex-muscle">Muscle Group</label>
+          <select id="new-ex-muscle">
+            <option value="Chest">Chest</option>
+            <option value="Back">Back</option>
+            <option value="Shoulders">Shoulders</option>
+            <option value="Legs">Legs</option>
+            <option value="Biceps">Biceps</option>
+            <option value="Triceps">Triceps</option>
+            <option value="Core">Core</option>
+            <option value="Full Body">Full Body</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="new-ex-sets">Starting Sets</label>
+            <input type="number" id="new-ex-sets" min="1" max="12" value="3" required />
+          </div>
+          <div class="field">
+            <label for="new-ex-reps">Target Reps</label>
+            <input type="number" id="new-ex-reps" min="1" max="100" value="10" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-add-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Exercise</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DISCARD CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="discard-modal" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="discard-title">
+      <div class="modal-header">
+        <h2 id="discard-title">DISCARD WORKOUT?</h2>
+      </div>
+      <p class="modal-text">All logged sets and elapsed time for this session will be permanently deleted.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancel-discard-btn">Keep Training</button>
+        <button type="button" class="btn btn-primary" id="confirm-discard-btn">Discard Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKOUT COMPLETE SUMMARY MODAL -->
+  <div class="modal-backdrop" id="summary-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+      <div class="summary-banner">
+        <span class="eyebrow">Session Logged</span>
+        <h2 id="summary-title">WORKOUT COMPLETE</h2>
+        <p id="summary-program-name"></p>
+      </div>
+      <div class="summary-stats">
+        <div class="summary-stat">
+          <span class="summary-val" id="summary-duration">00:00</span>
+          <span class="summary-lbl">Duration</span>
+        </div>
+        <div class="summary-stat">
+          <span class="summary-val" id="summary-volume">0 kg</span>
+          <span class="summary-lbl">Volume</span>
+        </div>
+        <div class="summary-stat">
+          <span class="summary-val" id="summary-sets">0</span>
+          <span class="summary-lbl">Sets Done</span>
+        </div>
+        <div class="summary-stat">
+          <span class="summary-val" id="summary-exercises">0</span>
+          <span class="summary-lbl">Exercises</span>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom: 20px;">
+        <label for="summary-notes">Session Notes (optional)</label>
+        <textarea id="summary-notes" rows="3" placeholder="PRs hit, energy level, form cues..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-ghost" id="summary-programs-link" href="my-programs.html">My Programs</a>
+        <a class="btn btn-primary" id="summary-history-link" href="History.html">View Workout History</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="exercises.js"></script>
+  <script src="active-workout.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0d0d0d;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 50px 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #e50914;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.nav-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 24px;
+  color: #e50914;
+  border: 1px solid #e50914;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: #e50914;
+  color: #ffffff;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.card {
+  background-color: #161616;
+  border: 1px solid #2a2a2a;
+  border-top: 3px solid #e50914;
+  border-radius: 12px;
+  padding: 24px;
+  width: 310px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card h2 {
+  color: #e50914;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #999999;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+.card ul {
+  list-style: none;
+  flex-grow: 1;
+}
+
+.card li {
+  padding: 12px 0;
+  border-top: 1px solid #262626;
+  font-size: 0.95rem;
+  color: #eeeeee;
+}
+
+.exercise-link,
+.exercise-link:visited {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.exercise-link:hover {
+  color: #e50914;
+  text-decoration: underline;
+}
+
+.muscle-link,
+.muscle-link:visited {
+  color: #999999;
+  text-decoration: none;
+}
+
+.muscle-link:hover {
+  color: #e50914;
+  text-decoration: underline;
+}
+
+.start-button {
+  display: block;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #e50914;
+  color: white;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.start-button:hover {
+  background-color: #b20710;
+}
