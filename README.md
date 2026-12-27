@@ -13,20 +13,20 @@ The team will build 15 HTML pages using HTML, CSS, and JavaScript. Each member o
 | Member | Pages to build | What the user should be able to do |
 | --- | --- | --- |
 | Judith | Home (`index.html`), Dashboard (`dashboard.html`), Profile & Goals (`profile.html`) | Set a weekly training goal, reopen the dashboard and see progress toward it. |
-| Assel | Muscle Map (`map.html`), Exercise Library (`exercises.html`), Exercise Details (`exercise.html`) | Select Back on the body map, filter by cable equipment and open Lat Pulldown. |
+| Aseel | Muscle Map (`map.html`), Exercise Library (`exercises.html`), Exercise Details (`exercise.html`) | Select Back on the body map, filter by cable equipment and open Lat Pulldown. |
 | Civan | Program Library (`programs.html`), Program Details (`program.html`), Program Builder (`builder.html`) | Choose a sample program, change an exercise or set target, and save a personal copy. |
-| Ahmet | My Programs (`my-programs.html`), Active Workout (`workout.html`), Workout History (`history.html`) | Start a saved program, enter different reps for each set, and reopen the completed workout. |
+| Ahmed | My Programs (`my-programs.html`), Active Workout (`workout.html`), Workout History (`history.html`) | Start a saved program, enter different reps for each set, and reopen the completed workout. |
 | Arda | Muscle Analytics (`muscles.html`), Exercise Progress (`progress.html`), Streak Calendar (`streak.html`) | Inspect weekly set totals by muscle, compare performance over time and see consecutive weeks meeting the training goal. |
 
 ## Working together
 
 1. Share this repository link with the class. Anyone with the link can read the project plan. To push a branch here, send your GitHub username to Arda and accept the collaborator invitation from GitHub.
-2. Clone the repository and create a branch for your first change. For example, Assel could use the following commands.
+2. Clone the repository and create a branch for your first change. For example, Aseel could use the following commands.
 
 ```bash
 git clone https://github.com/ardatzn/AII005-Gym-Tracer.git
 cd AII005-Gym-Tracer
-git switch -c assel/muscle-map
+git switch -c aseel/muscle-map
 ```
 
 3. Add your pages, test them in a browser and commit your changes. For example, after creating the muscle map page:
