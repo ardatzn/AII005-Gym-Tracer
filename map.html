@@ -1,0 +1,102 @@
+// Owner: Aseel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muscle Map | Gym Tracer</title>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --ink: #f4f4f4;
+      --muted: #a3a3a3;
+      --card: #1a1a1a;
+      --line: #333333;
+      --accent: #e11d2e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    main { max-width: 860px; margin: 0 auto; padding: 24px 20px; }
+    h1 { font-size: 2.2rem; margin: 0 0 4px; color: var(--accent); }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+    .body-box { flex: 2 1 420px; }
+    .map-wrap { position: relative; background: #fff; border-radius: 8px; padding: 8px; }
+    .map-wrap img { display: block; width: 100%; height: auto; }
+    .map-wrap svg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+    .muscle { cursor: pointer; outline: none; }
+    .muscle > * { fill: rgba(225, 29, 46, 0); stroke: none; transition: fill 0.15s; }
+    .muscle:hover > *, .muscle:focus > * { fill: rgba(225, 29, 46, 0.45); }
+    .muscle.selected > * { fill: rgba(225, 29, 46, 0.75); }
+    .credit { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; }
+    .credit a { color: var(--muted); }
+
+    .panel { flex: 1 1 240px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 6px; padding: 20px; }
+    .panel h2 { margin: 0 0 8px; font-size: 1.4rem; }
+    .panel p { margin: 0 0 14px; color: var(--muted); line-height: 1.5; }
+    .go { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 6px; }
+    .all { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Muscle Map</h1>
+    <p class="sub">Click a muscle to see its exercises.</p>
+
+    <div class="layout">
+      <div class="body-box">
+        <div class="map-wrap">
+          <img src="muscles.png" alt="Human muscles, front view on the left and back view on the right" width="960" height="837">
+          <svg viewBox="0 0 960 837" aria-label="Clickable muscles">
+            <g class="muscle" data-muscle="Chest" tabindex="0" role="button" aria-label="Chest"><polygon points="168,170 238,176 238,262 172,256 160,215"/><polygon points="322,215 310,256 244,262 244,176 314,170"/></g>
+            <g class="muscle" data-muscle="Core" tabindex="0" role="button" aria-label="Core"><polygon points="198,268 284,268 280,360 262,405 220,405 202,360"/></g>
+            <g class="muscle" data-muscle="Biceps" tabindex="0" role="button" aria-label="Biceps"><polygon points="150,224 160,262 138,312 108,300 118,256"/><polygon points="364,256 374,300 344,312 322,262 332,224"/></g>
+            <g class="muscle" data-muscle="Shoulders" tabindex="0" role="button" aria-label="Shoulders"><polygon points="167,205 166,216 163,228 159,237 155,244 149,249 143,251 136,249 131,244 126,237 122,228 119,216 119,205 119,193 122,182 126,172 131,165 136,160 143,159 149,160 155,165 159,172 163,181 166,193"/><polygon points="315,193 318,181 322,172 327,165 332,160 339,159 345,160 351,165 355,172 359,182 362,193 363,205 362,216 359,228 355,237 351,244 345,249 339,251 332,249 327,244 322,237 318,228 315,216 315,205"/></g>
+            <g class="muscle" data-muscle="Legs" tabindex="0" role="button" aria-label="Legs"><polygon points="165,420 236,420 238,560 216,578 198,572 172,540 160,470"/><polygon points="322,470 310,540 284,572 266,578 244,560 246,420 317,420"/><polygon points="178,588 230,588 232,690 206,702 182,690"/><polygon points="300,690 276,702 250,690 252,588 304,588"/></g>
+            <g class="muscle" data-muscle="Back" tabindex="0" role="button" aria-label="Back"><polygon points="668,168 740,152 812,168 824,290 790,332 772,420 712,420 694,332 660,290"/></g>
+            <g class="muscle" data-muscle="Glutes" tabindex="0" role="button" aria-label="Glutes"><polygon points="746,406 744,416 740,426 734,434 726,440 716,444 706,446 695,444 686,440 677,434 671,426 667,416 666,406 667,395 671,386 677,377 686,371 695,367 706,366 716,367 726,371 734,377 740,386 744,395"/><polygon points="743,395 747,386 753,377 762,371 771,367 782,366 792,367 802,371 810,377 816,386 820,395 822,406 820,416 816,426 810,434 802,440 792,444 782,446 771,444 762,440 753,434 747,426 743,416 742,406"/></g>
+            <g class="muscle" data-muscle="Triceps" tabindex="0" role="button" aria-label="Triceps"><polygon points="634,258 660,252 664,300 646,336 624,322"/><polygon points="864,322 842,336 824,300 828,252 854,258"/></g>
+            <g class="muscle" data-muscle="Shoulders" tabindex="0" role="button" aria-label="Shoulders"><polygon points="694,222 692,232 689,243 684,251 678,258 670,262 662,264 653,262 646,258 639,251 634,243 631,232 630,222 631,211 634,201 639,192 646,185 653,181 662,180 670,181 678,185 684,192 689,200 692,211"/><polygon points="795,211 798,200 803,192 810,185 817,181 826,180 834,181 842,185 848,192 853,201 856,211 858,222 856,232 853,243 848,251 842,258 834,262 826,264 817,262 810,258 803,251 798,243 795,232 794,222"/></g>
+            <g class="muscle" data-muscle="Legs" tabindex="0" role="button" aria-label="Legs"><polygon points="676,448 736,448 738,560 702,572 682,548"/><polygon points="806,548 786,572 750,560 752,448 812,448"/><polygon points="690,582 738,582 738,682 714,692 694,676"/><polygon points="794,676 774,692 750,682 750,582 798,582"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="panel" id="panel" aria-live="polite">
+        <h2>Pick a muscle</h2>
+        <p>Select a part of the body to see which exercises train it.</p>
+      </div>
+    </div>
+
+    <p class="all"><a href="exercises.html">Browse all exercises &rarr;</a></p>
+  </main>
+
+  <script src="exercises.js"></script>
+  <script>
+    const panel = document.getElementById("panel");
+    const muscles = document.querySelectorAll(".muscle");
+
+    function select(name) {
+      // Highlight this muscle everywhere it appears (front and back)
+      muscles.forEach(m => m.classList.toggle("selected", m.dataset.muscle === name));
+
+      const total = EXERCISES.filter(ex => ex.muscleGroup === name).length;
+      panel.innerHTML = `
+        <h2>${name}</h2>
+        <p>${total} ${total === 1 ? "exercise" : "exercises"} available.</p>
+        <a class="go" href="exercises.html?muscle=${name}">See ${name} exercises &rarr;</a>`;
+    }
+
+    muscles.forEach(m => {
+      m.addEventListener("click", () => select(m.dataset.muscle));
+      m.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(m.dataset.muscle); }
+      });
+    });
+  </script>
+  <script src="footer.js"></script> 
+</body>
+</html>

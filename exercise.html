@@ -1,3 +1,4 @@
+// Owner: Aseel
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,6 +34,12 @@
     ol { margin: 0; padding-left: 22px; line-height: 1.7; }
     p { margin: 0; line-height: 1.6; }
     .more { margin-top: 24px; }
+    /* added: photo next to the title */
+    .pic { float: right; margin-left: 12px; }
+    .media { clear: both; }
+    .thumb { border-radius: 8px; flex-shrink: 0; border: 1px solid var(--line); }
+    iframe, video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #000; }
+    .video-link { margin-top: 10px; font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -42,7 +49,7 @@
   <script>
     const content = document.getElementById("content");
 
-    // Read the id from the address, e.g. details.html?id=bench-press
+    // Read the id from the address
     const id = new URLSearchParams(location.search).get("id");
     const exercise = EXERCISES.find(ex => ex.id === id);
 
@@ -57,9 +64,15 @@
 
       content.innerHTML = `
         <a class="back" href="exercises.html?muscle=${exercise.muscleGroup}">&larr; Back to ${exercise.muscleGroup} exercises</a>
+        <div class="pic">${thumbHTML(exercise, 88)}</div>
         <h1>${exercise.name}</h1>
         <span class="tag">${exercise.muscleGroup}</span>
         <span class="tag">${exercise.equipment}</span>
+
+        <section class="media">
+          <h2>Video</h2>
+          ${videoHTML(exercise, info)}
+        </section>
 
         <section>
           <h2>How to do it</h2>
@@ -72,5 +85,7 @@
         </section>`;
     }
   </script>
+  <script src="back.js" data-to="exercises.html"></script>
+  <script src="footer.js"></script>
 </body>
 </html>

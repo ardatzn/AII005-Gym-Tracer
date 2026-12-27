@@ -1,4 +1,5 @@
-//Everyone uses these exact "id" and "muscleGroup" spelling please
+// Owner: Aseel
+// // Everyone uses these exact "id" and "muscleGroup" spellings.
 const EXERCISES = [
   { id: "bench-press", name: "Bench Press", muscleGroup: "Chest", equipment: "Barbell" },
   { id: "incline-db-press", name: "Incline Dumbbell Press", muscleGroup: "Chest", equipment: "Dumbbell" },
@@ -32,7 +33,6 @@ const EXERCISES = [
 const MUSCLE_GROUPS = ["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Legs", "Glutes", "Core"];
 const EQUIPMENT = ["Barbell", "Dumbbell", "Cable", "Machine", "Bodyweight"];
 
-//How-to content for the Exercise Details page by exercise id
 const DETAILS = {
   "bench-press": { steps: ["Lie flat on the bench with your feet on the floor.", "Lower the bar slowly to your mid-chest.", "Press the bar up until your arms are straight."], tip: "Keep your shoulder blades pulled back and down." },
   "incline-db-press": { steps: ["Set the bench to a slight incline and hold a dumbbell in each hand.", "Lower the weights to the sides of your upper chest.", "Press them up and bring them together at the top."], tip: "Keep the incline around 30 degrees to protect your shoulders." },
@@ -55,3 +55,66 @@ const DETAILS = {
   "plank": { steps: ["Rest on your forearms and toes.", "Keep your body in one straight line.", "Hold the position while breathing steadily."], tip: "Don't let your hips drop or rise." },
   "cable-crunch": { steps: ["Kneel below a cable machine holding the rope beside your head.", "Curl your ribs toward your hips.", "Return slowly to the start."], tip: "Move your spine, not just your hips." }
 };
+
+const MUSCLE_CROPS = {
+  Chest: [241, 215, 200], Shoulders: [150, 200, 150], Biceps: [135, 270, 160],
+  Triceps: [640, 290, 160], Core: [241, 335, 170], Back: [744, 250, 240],
+  Glutes: [744, 410, 200], Legs: [241, 560, 330]
+};
+
+function muscleCropHTML(ex, size) {
+  const [cx, cy, s] = MUSCLE_CROPS[ex.muscleGroup];
+  const k = size / s;
+  return `<div class="thumb" role="img" aria-label="${ex.muscleGroup} muscles"
+    style="width:${size}px;height:${size}px;background:#fff url(muscles.png) no-repeat;
+    background-size:${960 * k}px ${837 * k}px;background-position:${-(cx - s / 2) * k}px ${-(cy - s / 2) * k}px"></div>`;
+}
+
+function thumbHTML(ex, size) {
+  const photo = ex.image || `photos/${ex.id}.jpg`;
+  const fallback = encodeURIComponent(muscleCropHTML(ex, size).replace(/\s+/g, " "));
+  return `<img class="thumb" src="${photo}" alt="${ex.name}" width="${size}" height="${size}"
+    style="object-fit:cover" onerror="this.outerHTML=decodeURIComponent('${fallback}')">`;
+}
+
+function videoHTML(ex, info) {
+  const search = "https://www.youtube.com/results?search_query=" + encodeURIComponent(ex.name + " how to");
+  const link = `<p class="video-link"><a href="${search}" target="_blank" rel="noopener">Find more ${ex.name} videos on YouTube &rarr;</a></p>`;
+  if (!info.video) return `<p>No video added yet.</p>` + link;
+  if (info.video.endsWith(".mp4")) {
+    return `<video controls preload="metadata" src="${info.video}"></video>` + link;
+  }
+  return `<iframe src="https://www.youtube-nocookie.com/embed/${info.video}" title="${ex.name} video"
+    allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>` + link;
+}
+
+
+const VIDEOS = {
+  "bench-press": "https://www.youtube.com/shorts/vBOtFaX8_1E",
+  "incline-db-press": "https://www.youtube.com/shorts/uH3eBjuvhvI",
+  "push-up": "https://www.youtube.com/shorts/EGShi0FcidE",
+  "cable-fly": "https://www.youtube.com/shorts/aFN15HRNO-E",
+  "deadlift": "https://www.youtube.com/shorts/K8a_Ab9R-aI",
+  "pull-up": "https://www.youtube.com/shorts/eDP_OOhMTZ4",
+  "barbell-row": "https://www.youtube.com/shorts/phVtqawIgbk",
+  "lat-pulldown": "https://www.youtube.com/shorts/JrPij2xQE8I",
+  "overhead-press": "https://www.youtube.com/shorts/4LBVP2Oe7fg",
+  "lateral-raise": "https://www.youtube.com/shorts/lMYs7FY8os4",
+  "barbell-curl": "https://www.youtube.com/shorts/MKWBV29S6c0",
+  "hammer-curl": "https://www.youtube.com/shorts/MKWBV29S6c0",
+  "tricep-pushdown": "https://www.youtube.com/shorts/d9l2AYTGIEs",
+  "dips": "https://www.youtube.com/shorts/jkTKsIME3Go",
+  "squat": "https://www.youtube.com/shorts/dW3zj79xfrc",
+  "leg-press": "https://www.youtube.com/shorts/KMUiCMLXOAk",
+  "lunges": "https://www.youtube.com/shorts/mJilHWIBWO8",
+  "hip-thrust": "https://www.youtube.com/shorts/sxOrVuCvWq4",
+  "plank": "https://www.youtube.com/shorts/y3sxQUJ3Qsk",
+  "cable-crunch": "https://www.youtube.com/shorts/K2m0jj6RfYg"
+};
+
+
+Object.entries(VIDEOS).forEach(([id, link]) => {
+  if (!link || !DETAILS[id]) return;
+  const m = link.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+  DETAILS[id].video = m ? m[1] : link;
+});
