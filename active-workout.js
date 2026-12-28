@@ -1,914 +1,306 @@
-// Matches my-programs.js defaultPrograms & storage conventions
-const defaultPrograms = [
-  {
-    id: 1,
-    name: "Push",
-    level: "Beginner",
-    exercises: [
+(() => {
+  // التحكم بفتح وإغلاق الدرج الجانبي وإغلاقه عند النقر على الخلفية أو زر Escape
+  const menuBtn = document.getElementById("menu-btn");
+  const drawer = document.getElementById("drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  const setDrawer = (open) => {
+    drawer.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+  };
+  menuBtn.addEventListener("click", () => setDrawer(true));
+  document.getElementById("drawer-close").addEventListener("click", () => setDrawer(false));
+  backdrop.addEventListener("click", () => setDrawer(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
+
+  const defaults = [
+    { id: 1, name: "Push", level: "Beginner", exercises: [
       { id: "bench-press", name: "Bench Press", muscle: "Chest" },
       { id: "overhead-press", name: "Overhead Press", muscle: "Shoulders" },
       { id: "dips", name: "Dips", muscle: "Triceps" }
-    ]
-  },
-  {
-    id: 2,
-    name: "Pull",
-    level: "Beginner",
-    exercises: [
+    ]},
+    { id: 2, name: "Pull", level: "Beginner", exercises: [
       { id: "pull-up", name: "Pull-Up", muscle: "Back" },
       { id: "barbell-row", name: "Barbell Row", muscle: "Back" },
       { id: "barbell-curl", name: "Barbell Curl", muscle: "Biceps" }
-    ]
-  },
-  {
-    id: 3,
-    name: "Legs",
-    level: "Beginner",
-    exercises: [
+    ]},
+    { id: 3, name: "Legs", level: "Beginner", exercises: [
       { id: "squat", name: "Back Squat", muscle: "Legs" },
       { id: "leg-press", name: "Leg Press", muscle: "Legs" },
       { id: "lunges", name: "Walking Lunges", muscle: "Legs" }
-    ]
+    ]}
+  ];
+
+  // دوال مساعدة: تنظيف النصوص، قراءة localStorage بأمان، وتحويل الثواني إلى صيغة 00:00
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const loadArr = (k) => { try { const d = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(d) ? d : []; } catch { return []; } };
+  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+  const app = document.getElementById("app");
+  const catalog = typeof EXERCISES !== "undefined" && Array.isArray(EXERCISES) ? EXERCISES : [];
+  const allPrograms = [...defaults, ...loadArr("gymTracerSavedPrograms")];
+
+  let program = null;
+  let exercises = [];
+  let elapsed = 0;
+  let paused = false;
+  let rest = 90;
+  let elapsedTimer = null;
+  let restTimer = null;
+
+  function setMsg(text) {
+    const el = document.getElementById("msg");
+    if (el) el.textContent = text;
   }
-];
 
-const STORAGE_KEYS = {
-  SAVED_PROGRAMS: "gymTracerSavedPrograms",
-  ACTIVE_SESSION: "gymTracerActiveWorkout",
-  HISTORY: "gymTracerWorkoutHistory"
-};
+  function renderExercises() {
+    const box = document.getElementById("exercises-box");
+    if (!box) return;
 
-const RING_CIRCUMFERENCE = 2 * Math.PI * 78; // 490.09
+    box.innerHTML = exercises.map((ex, ei) => {
+      const nameHtml = ex.id
+        ? `<a class="ex-link" href="exercise.html?id=${encodeURIComponent(ex.id)}">${esc(ex.name)}</a>`
+        : esc(ex.name);
+      const muscleHtml = ex.muscle
+        ? `<a class="muscle-link" href="exercises.html?muscle=${encodeURIComponent(ex.muscle)}">${esc(ex.muscle)}</a>`
+        : "";
 
-// DOM Elements
-const navLiveBadge = document.getElementById("nav-live-badge");
-const menuToggle = document.getElementById("menu-toggle");
-const primaryNav = document.getElementById("primary-nav");
+      // نضع رقم التمرين (data-ex) ورقم الجولة (data-set) لنعرف أي صف تم تعديله عند الكتابة أو النقر
+      const rows = ex.sets.map((s, si) => `
+        <div class="row ${s.done ? "done" : ""}" data-ex="${ei}" data-set="${si}">
+          <span class="set-num">${si + 1}</span>
+          <input type="number" min="0" step="0.5" placeholder="kg" class="num-input" data-field="weight" value="${esc(s.weight)}" />
+          <input type="number" min="0" step="1" placeholder="reps" class="num-input" data-field="reps" value="${esc(s.reps)}" />
+          <input type="checkbox" class="check" ${s.done ? "checked" : ""} aria-label="Mark set ${si + 1} complete" />
+          <button type="button" class="btn-sm" data-del-set="1" aria-label="Remove set">&times;</button>
+        </div>
+      `).join("");
 
-const launcherView = document.getElementById("launcher-view");
-const launcherGrid = document.getElementById("launcher-grid");
-const startEmptyBtn = document.getElementById("start-empty-btn");
-
-const sessionView = document.getElementById("session-view");
-const sessionProgramName = document.getElementById("session-program-name");
-const sessionLevelBadge = document.getElementById("session-level-badge");
-const elapsedClockEl = document.getElementById("elapsed-clock");
-const timerToggleBtn = document.getElementById("timer-toggle-btn");
-const discardBtn = document.getElementById("discard-btn");
-const finishBtn = document.getElementById("finish-btn");
-
-const kpiSets = document.getElementById("kpi-sets");
-const kpiVolume = document.getElementById("kpi-volume");
-const kpiExercises = document.getElementById("kpi-exercises");
-const exercisesContainer = document.getElementById("exercises-container");
-const openAddExerciseBtn = document.getElementById("open-add-exercise-btn");
-
-// Rest Timer Elements
-const restRingProgress = document.getElementById("rest-ring-progress");
-const restDisplay = document.getElementById("rest-display");
-const restStatusText = document.getElementById("rest-status-text");
-const restPresets = document.getElementById("rest-presets");
-const restMinusBtn = document.getElementById("rest-minus-btn");
-const restPlayBtn = document.getElementById("rest-play-btn");
-const restPlusBtn = document.getElementById("rest-plus-btn");
-const restResetBtn = document.getElementById("rest-reset-btn");
-const autoRestToggle = document.getElementById("auto-rest-toggle");
-const soundToggle = document.getElementById("sound-toggle");
-
-// Modals & Toast
-const addExerciseModal = document.getElementById("add-exercise-modal");
-const addExerciseForm = document.getElementById("add-exercise-form");
-const newExNameInput = document.getElementById("new-ex-name");
-const newExMuscleSelect = document.getElementById("new-ex-muscle");
-const exercisesDatalist = document.getElementById("exercises-datalist");
-const closeAddModalBtn = document.getElementById("close-add-modal");
-const cancelAddModalBtn = document.getElementById("cancel-add-modal");
-
-const discardModal = document.getElementById("discard-modal");
-const cancelDiscardBtn = document.getElementById("cancel-discard-btn");
-const confirmDiscardBtn = document.getElementById("confirm-discard-btn");
-
-const summaryModal = document.getElementById("summary-modal");
-const summaryProgramName = document.getElementById("summary-program-name");
-const summaryDuration = document.getElementById("summary-duration");
-const summaryVolume = document.getElementById("summary-volume");
-const summarySets = document.getElementById("summary-sets");
-const summaryExercises = document.getElementById("summary-exercises");
-const summaryNotes = document.getElementById("summary-notes");
-const summaryProgramsLink = document.getElementById("summary-programs-link");
-const summaryHistoryLink = document.getElementById("summary-history-link");
-const toastEl = document.getElementById("toast");
-
-// State
-let activeSession = null;
-let lastSavedHistoryId = null;
-let elapsedInterval = null;
-let toastTimeout = null;
-
-const restState = {
-  defaultSeconds: 90,
-  totalSeconds: 90,
-  remainingMs: 90 * 1000,
-  endTime: null,
-  running: false,
-  intervalId: null
-};
-
-/* ==========================================
-   HELPERS & SHARED DATA LOOKUP (matches my-programs.js)
-   ========================================== */
-function safeParse(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
+      return `
+        <div class="card">
+          <div class="ex-head">
+            <h3>${nameHtml}</h3>
+            ${muscleHtml}
+          </div>
+          <div class="row head"><span>Set</span><span>Weight (kg)</span><span>Reps</span><span>Done</span><span></span></div>
+          ${rows}
+          <button type="button" class="btn-out" style="margin-top: 14px; padding: 7px 14px; font-size: 0.85rem;" data-add-set="${ei}">+ Add Set</button>
+        </div>
+      `;
+    }).join("");
   }
-}
 
-function escapeHtml(value) {
-  if (value === null || value === undefined) return "";
-  return String(value).replace(/[&<>"']/g, (m) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[m]));
-}
+  function startRest(sec) {
+    // نوقف أي مؤقت راحة قديم قبل تشغيل الجديد حتى لا ينقص العداد بسرعة مضاعفة
+    clearInterval(restTimer);
+    rest = sec;
+    const el = document.getElementById("rest-val");
+    if (el) el.textContent = fmt(rest);
 
-function getAllPrograms() {
-  const savedPrograms = safeParse(STORAGE_KEYS.SAVED_PROGRAMS, []);
-  return [...defaultPrograms, ...(Array.isArray(savedPrograms) ? savedPrograms : [])];
-}
-
-// Identical lookup pattern to my-programs.js
-function findExerciseData(ex) {
-  const list = typeof EXERCISES !== "undefined" ? EXERCISES : [];
-  if (typeof ex === "string") {
-    return list.find(
-      (item) =>
-        item.name.toLowerCase() === ex.toLowerCase() ||
-        item.id === ex.toLowerCase()
-    );
-  }
-  return list.find(
-    (item) =>
-      (ex.id && item.id === ex.id) ||
-      (ex.name && item.name.toLowerCase() === ex.name.toLowerCase())
-  );
-}
-
-function populateExercisesDatalist() {
-  if (!exercisesDatalist || typeof EXERCISES === "undefined" || !Array.isArray(EXERCISES)) {
-    return;
-  }
-  exercisesDatalist.innerHTML = EXERCISES.map(
-    (item) => `<option value="${escapeHtml(item.name)}"></option>`
-  ).join("");
-}
-
-function getPreviousSetsMap() {
-  const history = safeParse(STORAGE_KEYS.HISTORY, []);
-  const map = {};
-  if (!Array.isArray(history)) return map;
-
-  const ordered = [...history].sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
-  for (const record of ordered) {
-    for (const ex of record.exercises || []) {
-      const key = (ex.name || "").trim().toLowerCase();
-      if (!key || map[key]) continue;
-      const doneSets = (ex.sets || []).filter((s) => s.done);
-      if (doneSets.length > 0) {
-        map[key] = doneSets;
+    restTimer = setInterval(() => {
+      if (rest > 0) {
+        rest--;
+        if (el) el.textContent = fmt(rest);
+      } else {
+        clearInterval(restTimer);
+        setMsg("Rest finished — ready for your next set.");
       }
-    }
+    }, 1000);
   }
-  return map;
-}
 
-function formatDuration(totalSeconds) {
-  const sec = Math.max(0, Math.floor(totalSeconds));
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
-}
+  function startProgram(selected) {
+    program = selected;
+    elapsed = 0;
+    paused = false;
+    rest = 90;
+    clearInterval(elapsedTimer);
+    clearInterval(restTimer);
 
-function formatMinSec(totalSeconds) {
-  const sec = Math.max(0, Math.ceil(totalSeconds));
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
+    exercises = (program.exercises || []).map((ex) => {
+      const rawName = typeof ex === "string" ? ex : (ex.name || "");
+      const match = catalog.find((i) => (ex.id && i.id === ex.id) || i.name.toLowerCase() === rawName.toLowerCase());
+      const count = Math.max(1, Number(ex.sets) || 3);
+      const reps = String(ex.reps || "10");
 
-function showToast(message) {
-  toastEl.textContent = message;
-  toastEl.classList.add("show");
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => toastEl.classList.remove("show"), 2600);
-}
-
-function playRestChime() {
-  if (!soundToggle.checked) return;
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioCtx();
-    [880, 1174.66].forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
-      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.16 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.25);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + i * 0.16);
-      osc.stop(ctx.currentTime + i * 0.16 + 0.26);
-    });
-  } catch {
-    // Audio playback blocked by browser
-  }
-}
-
-/* ==========================================
-   SESSION LIFECYCLE
-   ========================================== */
-function persistSession() {
-  if (activeSession) {
-    localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(activeSession));
-  } else {
-    localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
-  }
-}
-
-function buildSessionFromProgram(program) {
-  const prevMap = getPreviousSetsMap();
-  const exercises = (program.exercises || []).map((ex) => {
-    const matched = findExerciseData(ex);
-    const name = typeof ex === "string" ? (matched ? matched.name : ex) : ex.name;
-    const id = (typeof ex === "object" && ex.id) || (matched ? matched.id : "");
-    const muscle =
-      (typeof ex === "object" && (ex.muscle || ex.muscleGroup)) ||
-      (matched ? matched.muscleGroup : "");
-
-    const rawSets = typeof ex === "object" ? ex.sets : null;
-    const targetSets = Array.isArray(rawSets)
-      ? rawSets.length
-      : Math.max(1, Number(rawSets) || 3);
-    const targetReps =
-      typeof ex === "object" && ex.reps ? String(ex.reps) : "10";
-    const prevSets = prevMap[(name || "").trim().toLowerCase()] || [];
-
-    const sets = Array.from({ length: targetSets }, (_, idx) => {
-      const prev = prevSets[idx];
       return {
-        weight: prev && prev.weight !== "" ? String(prev.weight) : "",
-        reps: prev && prev.reps !== "" ? String(prev.reps) : targetReps,
-        prevText: prev ? `${prev.weight || 0}kg × ${prev.reps || 0}` : "—",
-        done: false
+        id: (typeof ex === "object" && ex.id) || (match ? match.id : ""),
+        name: (match ? match.name : rawName) || "Exercise",
+        muscle: (typeof ex === "object" && (ex.muscle || ex.muscleGroup)) || (match ? match.muscleGroup : ""),
+        // Array.from تنشئ مصفوفة جديدة بعدد الجولات بحيث تكون كل جولة كائناً مستقلاً
+        sets: Array.from({ length: count }, () => ({ weight: "", reps, done: false }))
       };
     });
 
-    return {
-      uid: `ex-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      id,
-      name: name || "Exercise",
-      muscle: muscle || "",
-      sets
-    };
-  });
-
-  return {
-    programId: program.id ?? "empty",
-    programName: program.name || "Freestyle Workout",
-    level: program.level || "Custom",
-    startedAt: Date.now(),
-    elapsedBeforePause: 0,
-    paused: false,
-    exercises
-  };
-}
-
-function getCurrentElapsedSeconds() {
-  if (!activeSession) return 0;
-  if (activeSession.paused) return activeSession.elapsedBeforePause;
-  return activeSession.elapsedBeforePause + (Date.now() - activeSession.startedAt) / 1000;
-}
-
-function startElapsedClock() {
-  clearInterval(elapsedInterval);
-  const tick = () => {
-    elapsedClockEl.textContent = formatDuration(getCurrentElapsedSeconds());
-  };
-  tick();
-  elapsedInterval = setInterval(tick, 500);
-}
-
-function startProgramSession(program) {
-  activeSession = buildSessionFromProgram(program);
-  persistSession();
-  renderWorkspace();
-  showToast(`Started: ${activeSession.programName}`);
-}
-
-/* ==========================================
-   RENDERING
-   ========================================== */
-function renderLauncher() {
-  launcherView.hidden = false;
-  sessionView.hidden = true;
-  navLiveBadge.hidden = true;
-  clearInterval(elapsedInterval);
-
-  const allPrograms = getAllPrograms();
-  launcherGrid.innerHTML = allPrograms
-    .map((p) => {
-      const exNames = (p.exercises || [])
-        .slice(0, 3)
-        .map((ex) => {
-          const matched = findExerciseData(ex);
-          return typeof ex === "string" ? (matched ? matched.name : ex) : ex.name;
-        })
-        .join(" • ");
-
-      return `
-        <article class="launcher-card">
-          <div>
-            <span class="level-badge">${escapeHtml(p.level || "Custom")}</span>
-            <h3>${escapeHtml(p.name)}</h3>
-            <p>${escapeHtml(exNames || "Custom routine")}</p>
+    app.innerHTML = `
+      <div class="card top-bar">
+        <div>
+          <h2>${esc(program.name)}</h2>
+          <p class="muted">Level: ${esc(program.level || "Custom")}</p>
+        </div>
+        <div class="timers">
+          <div class="timer-box">
+            <div class="muted">ELAPSED</div>
+            <div id="elapsed-val" class="timer-val">00:00</div>
+            <button type="button" id="pause-btn" class="btn-sm">Pause</button>
           </div>
-          <button type="button" class="btn btn-primary" data-launch-id="${escapeHtml(p.id)}">
-            Start Workout
-          </button>
-        </article>
-      `;
-    })
-    .join("");
-}
+          <div class="timer-box">
+            <div class="muted">REST TIMER</div>
+            <div id="rest-val" class="timer-val">01:30</div>
+            <div style="display: flex; gap: 5px; justify-content: center;">
+              <button type="button" class="btn-sm" data-rest="60">60s</button>
+              <button type="button" class="btn-sm" data-rest="90">90s</button>
+              <button type="button" class="btn-sm" data-rest="120">2m</button>
+              <button type="button" id="rest-reset" class="btn-sm">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
-function updateKPIs() {
-  if (!activeSession) return;
-  let totalSets = 0;
-  let doneSets = 0;
-  let totalVolume = 0;
+      <div id="exercises-box" class="wrap" style="margin: 0; width: 100%;"></div>
 
-  activeSession.exercises.forEach((ex) => {
-    ex.sets.forEach((s) => {
-      totalSets++;
-      if (s.done) {
-        doneSets++;
-        const w = parseFloat(s.weight) || 0;
-        const r = parseFloat(s.reps) || 0;
-        totalVolume += w * r;
-      }
-    });
-  });
-
-  kpiSets.textContent = `${doneSets} / ${totalSets}`;
-  kpiVolume.textContent = `${Math.round(totalVolume).toLocaleString()} kg`;
-  kpiExercises.textContent = String(activeSession.exercises.length);
-}
-
-function renderExercises() {
-  if (!activeSession) return;
-
-  if (activeSession.exercises.length === 0) {
-    exercisesContainer.innerHTML = `
-      <div class="exercise-card" style="padding: 36px; text-align: center;">
-        <h3 style="margin-bottom: 8px;">No Exercises Yet</h3>
-        <p style="color: var(--text-muted); font-size: 14px;">Click "+ Add Exercise to Session" below to build your workout on the fly.</p>
+      <div class="actions">
+        <p id="msg" class="msg"></p>
+        <div class="btn-row">
+          <a class="btn-out btn-link" href="my-programs.html">Cancel</a>
+          <button type="button" id="finish-btn" class="btn-red">Finish Workout</button>
+        </div>
       </div>
     `;
-    updateKPIs();
-    return;
-  }
 
-  exercisesContainer.innerHTML = activeSession.exercises
-    .map((ex, exIdx) => {
-      const allDone = ex.sets.length > 0 && ex.sets.every((s) => s.done);
-      const safeName = escapeHtml(ex.name);
-      const nameHtml = ex.id
-        ? `<a class="exercise-link" href="exercise.html?id=${encodeURIComponent(ex.id)}">${safeName}</a>`
-        : safeName;
-
-      const muscleHtml = ex.muscle
-        ? `<a class="muscle-link" href="exercises.html?muscle=${encodeURIComponent(ex.muscle)}">${escapeHtml(ex.muscle)}</a>`
-        : "";
-
-      const setsHtml = ex.sets
-        .map(
-          (set, setIdx) => `
-          <div class="set-row ${set.done ? "done" : ""}" data-ex="${exIdx}" data-set="${setIdx}">
-            <span class="set-num">${setIdx + 1}</span>
-            <span class="set-prev">${escapeHtml(set.prevText || "—")}</span>
-            <input
-              type="number"
-              class="set-input"
-              data-field="weight"
-              inputmode="decimal"
-              min="0"
-              step="0.5"
-              placeholder="0"
-              aria-label="Weight in kg for set ${setIdx + 1}"
-              value="${escapeHtml(set.weight)}"
-            />
-            <input
-              type="number"
-              class="set-input"
-              data-field="reps"
-              inputmode="numeric"
-              min="0"
-              step="1"
-              placeholder="0"
-              aria-label="Reps for set ${setIdx + 1}"
-              value="${escapeHtml(set.reps)}"
-            />
-            <button
-              type="button"
-              class="check-btn"
-              data-action="toggle-set"
-              aria-label="Mark set ${setIdx + 1} complete"
-              aria-pressed="${set.done}"
-            >✓</button>
-            <button
-              type="button"
-              class="icon-btn"
-              data-action="remove-set"
-              aria-label="Remove set ${setIdx + 1}"
-            >&times;</button>
-          </div>
-        `
-        )
-        .join("");
-
-      return `
-        <article class="exercise-card ${allDone ? "all-done" : ""}" data-ex-index="${exIdx}">
-          <div class="exercise-head">
-            <div class="exercise-title-group">
-              <span class="exercise-index">${exIdx + 1}</span>
-              <h3>${nameHtml}</h3>
-              ${muscleHtml}
-            </div>
-            <button
-              type="button"
-              class="icon-btn"
-              data-action="remove-exercise"
-              data-ex="${exIdx}"
-              title="Remove exercise"
-              aria-label="Remove ${safeName}"
-            >&times;</button>
-          </div>
-
-          <div class="sets-table">
-            <div class="sets-header">
-              <span style="text-align:center;">Set</span>
-              <span>Prev</span>
-              <span style="text-align:center;">Weight (kg)</span>
-              <span style="text-align:center;">Reps</span>
-              <span style="text-align:center;">Done</span>
-              <span></span>
-            </div>
-            ${setsHtml}
-          </div>
-
-          <div class="exercise-foot">
-            <button type="button" class="btn-add-set" data-action="add-set" data-ex="${exIdx}">
-              + Add Set
-            </button>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-
-  updateKPIs();
-}
-
-function renderWorkspace() {
-  launcherView.hidden = true;
-  sessionView.hidden = false;
-  navLiveBadge.hidden = false;
-
-  sessionProgramName.textContent = activeSession.programName;
-  sessionLevelBadge.textContent = activeSession.level || "Custom";
-  timerToggleBtn.textContent = activeSession.paused ? "Resume" : "Pause";
-
-  renderExercises();
-  startElapsedClock();
-  updateRestUI();
-}
-
-/* ==========================================
-   REST TIMER ENGINE
-   ========================================== */
-function updateRestUI() {
-  const remainingSec = restState.remainingMs / 1000;
-  restDisplay.textContent = formatMinSec(remainingSec);
-
-  const ratio = restState.totalSeconds > 0
-    ? Math.max(0, Math.min(1, remainingSec / restState.totalSeconds))
-    : 0;
-  restRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
-
-  restPlayBtn.textContent = restState.running ? "Pause" : "Start";
-  restStatusText.textContent = restState.running ? "Resting" : remainingSec === 0 ? "Complete" : "Ready";
-  restStatusText.classList.toggle("running", restState.running);
-}
-
-function stopRestInterval() {
-  clearInterval(restState.intervalId);
-  restState.intervalId = null;
-  restState.running = false;
-}
-
-function startRestTimer(seconds = null) {
-  stopRestInterval();
-  if (seconds !== null) {
-    restState.totalSeconds = seconds;
-    restState.remainingMs = seconds * 1000;
-  } else if (restState.remainingMs <= 0) {
-    restState.totalSeconds = restState.defaultSeconds;
-    restState.remainingMs = restState.defaultSeconds * 1000;
-  }
-
-  restState.running = true;
-  restState.endTime = Date.now() + restState.remainingMs;
-  updateRestUI();
-
-  restState.intervalId = setInterval(() => {
-    const diff = restState.endTime - Date.now();
-    if (diff <= 0) {
-      restState.remainingMs = 0;
-      stopRestInterval();
-      updateRestUI();
-      playRestChime();
-      showToast("Rest complete — hit your next set!");
-    } else {
-      restState.remainingMs = diff;
-      updateRestUI();
-    }
-  }, 150);
-}
-
-function pauseRestTimer() {
-  if (!restState.running) return;
-  restState.remainingMs = Math.max(0, restState.endTime - Date.now());
-  stopRestInterval();
-  updateRestUI();
-}
-
-function adjustRestTimer(deltaSeconds) {
-  const nextMs = Math.max(5000, restState.remainingMs + deltaSeconds * 1000);
-  restState.remainingMs = nextMs;
-  if (nextMs / 1000 > restState.totalSeconds) {
-    restState.totalSeconds = Math.ceil(nextMs / 1000);
-  }
-  if (restState.running) {
-    restState.endTime = Date.now() + restState.remainingMs;
-  }
-  updateRestUI();
-}
-
-function resetRestTimer() {
-  stopRestInterval();
-  restState.totalSeconds = restState.defaultSeconds;
-  restState.remainingMs = restState.defaultSeconds * 1000;
-  updateRestUI();
-}
-
-/* ==========================================
-   MODAL HELPERS & NOTES SAVER
-   ========================================== */
-function openModal(el) {
-  el.classList.add("open");
-  el.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeModal(el) {
-  el.classList.remove("open");
-  el.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-function saveSessionNotes() {
-  if (!lastSavedHistoryId) return;
-  const notes = summaryNotes.value.trim();
-  const historyList = safeParse(STORAGE_KEYS.HISTORY, []);
-  const target = historyList.find((item) => item.id === lastSavedHistoryId);
-  if (target) {
-    target.notes = notes;
-    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyList));
-  }
-}
-
-/* ==========================================
-   EVENT LISTENERS
-   ========================================== */
-launcherGrid.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-launch-id]");
-  if (!btn) return;
-  const program = getAllPrograms().find((p) => String(p.id) === String(btn.dataset.launchId));
-  if (program) startProgramSession(program);
-});
-
-startEmptyBtn.addEventListener("click", () => {
-  startProgramSession({ id: "empty", name: "Freestyle Workout", level: "Custom", exercises: [] });
-});
-
-timerToggleBtn.addEventListener("click", () => {
-  if (!activeSession) return;
-  if (activeSession.paused) {
-    activeSession.startedAt = Date.now();
-    activeSession.paused = false;
-    timerToggleBtn.textContent = "Pause";
-    showToast("Session resumed");
-  } else {
-    activeSession.elapsedBeforePause = getCurrentElapsedSeconds();
-    activeSession.paused = true;
-    timerToggleBtn.textContent = "Resume";
-    showToast("Session paused");
-  }
-  persistSession();
-});
-
-exercisesContainer.addEventListener("input", (e) => {
-  const input = e.target.closest(".set-input");
-  if (!input || !activeSession) return;
-  const row = input.closest(".set-row");
-  const exIdx = Number(row.dataset.ex);
-  const setIdx = Number(row.dataset.set);
-  const field = input.dataset.field;
-
-  activeSession.exercises[exIdx].sets[setIdx][field] = input.value;
-  persistSession();
-  updateKPIs();
-});
-
-exercisesContainer.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-action]");
-  if (!btn || !activeSession) return;
-  const action = btn.dataset.action;
-
-  if (action === "toggle-set") {
-    const row = btn.closest(".set-row");
-    const exIdx = Number(row.dataset.ex);
-    const setIdx = Number(row.dataset.set);
-    const set = activeSession.exercises[exIdx].sets[setIdx];
-
-    set.done = !set.done;
-    persistSession();
     renderExercises();
-
-    if (set.done && autoRestToggle.checked) {
-      startRestTimer(restState.defaultSeconds);
-    }
-    return;
-  }
-
-  if (action === "add-set") {
-    const exIdx = Number(btn.dataset.ex);
-    const sets = activeSession.exercises[exIdx].sets;
-    const lastSet = sets[sets.length - 1];
-    sets.push({
-      weight: lastSet ? lastSet.weight : "",
-      reps: lastSet ? lastSet.reps : "10",
-      prevText: "—",
-      done: false
-    });
-    persistSession();
-    renderExercises();
-    return;
-  }
-
-  if (action === "remove-set") {
-    const row = btn.closest(".set-row");
-    const exIdx = Number(row.dataset.ex);
-    const setIdx = Number(row.dataset.set);
-    if (activeSession.exercises[exIdx].sets.length > 1) {
-      activeSession.exercises[exIdx].sets.splice(setIdx, 1);
-      persistSession();
-      renderExercises();
-    } else {
-      showToast("Each exercise needs at least 1 set");
-    }
-    return;
-  }
-
-  if (action === "remove-exercise") {
-    const exIdx = Number(btn.dataset.ex);
-    const removed = activeSession.exercises.splice(exIdx, 1)[0];
-    persistSession();
-    renderExercises();
-    showToast(`Removed ${removed.name}`);
-  }
-});
-
-// Rest timer controls
-restPresets.addEventListener("click", (e) => {
-  const btn = e.target.closest(".preset-btn");
-  if (!btn) return;
-  const secs = Number(btn.dataset.seconds);
-  restState.defaultSeconds = secs;
-  restPresets.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
-  startRestTimer(secs);
-});
-
-restPlayBtn.addEventListener("click", () => {
-  if (restState.running) pauseRestTimer();
-  else startRestTimer();
-});
-
-restMinusBtn.addEventListener("click", () => adjustRestTimer(-15));
-restPlusBtn.addEventListener("click", () => adjustRestTimer(15));
-restResetBtn.addEventListener("click", resetRestTimer);
-
-// Auto-fill muscle group when typing an exercise from exercises.js
-newExNameInput.addEventListener("input", () => {
-  const matched = findExerciseData(newExNameInput.value.trim());
-  if (matched && matched.muscleGroup) {
-    const option = [...newExMuscleSelect.options].find(
-      (opt) => opt.value.toLowerCase() === matched.muscleGroup.toLowerCase()
-    );
-    if (option) newExMuscleSelect.value = option.value;
-  }
-});
-
-// Add exercise modal
-openAddExerciseBtn.addEventListener("click", () => {
-  addExerciseForm.reset();
-  openModal(addExerciseModal);
-  newExNameInput.focus();
-});
-
-closeAddModalBtn.addEventListener("click", () => closeModal(addExerciseModal));
-cancelAddModalBtn.addEventListener("click", () => closeModal(addExerciseModal));
-
-addExerciseForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!activeSession) return;
-
-  const rawName = newExNameInput.value.trim();
-  if (!rawName) return;
-
-  const matched = findExerciseData(rawName);
-  const name = matched ? matched.name : rawName;
-  const id = matched ? matched.id : "";
-  const muscle = newExMuscleSelect.value || (matched ? matched.muscleGroup : "");
-  const setsCount = Math.max(1, Number(document.getElementById("new-ex-sets").value) || 3);
-  const reps = String(document.getElementById("new-ex-reps").value || "10");
-
-  const prevSets = getPreviousSetsMap()[name.toLowerCase()] || [];
-  activeSession.exercises.push({
-    uid: `ex-${Date.now()}`,
-    id,
-    name,
-    muscle,
-    sets: Array.from({ length: setsCount }, (_, idx) => ({
-      weight: prevSets[idx]?.weight || "",
-      reps: prevSets[idx]?.reps || reps,
-      prevText: prevSets[idx] ? `${prevSets[idx].weight || 0}kg × ${prevSets[idx].reps || 0}` : "—",
-      done: false
-    }))
-  });
-
-  persistSession();
-  renderExercises();
-  closeModal(addExerciseModal);
-  showToast(`Added ${name}`);
-});
-
-// Discard modal
-discardBtn.addEventListener("click", () => openModal(discardModal));
-cancelDiscardBtn.addEventListener("click", () => closeModal(discardModal));
-confirmDiscardBtn.addEventListener("click", () => {
-  activeSession = null;
-  persistSession();
-  resetRestTimer();
-  closeModal(discardModal);
-  history.replaceState({}, "", "active-workout.html");
-  renderLauncher();
-  showToast("Workout discarded");
-});
-
-// Finish workout
-finishBtn.addEventListener("click", () => {
-  if (!activeSession) return;
-
-  const durationSec = Math.round(getCurrentElapsedSeconds());
-  let completedSets = 0;
-  let totalVolume = 0;
-
-  activeSession.exercises.forEach((ex) => {
-    ex.sets.forEach((s) => {
-      if (s.done) {
-        completedSets++;
-        totalVolume += (parseFloat(s.weight) || 0) * (parseFloat(s.reps) || 0);
+    elapsedTimer = setInterval(() => {
+      if (!paused) {
+        elapsed++;
+        const el = document.getElementById("elapsed-val");
+        if (el) el.textContent = fmt(elapsed);
       }
-    });
-  });
-
-  if (completedSets === 0) {
-    showToast("Complete at least 1 set before finishing");
-    return;
+    }, 1000);
   }
 
-  const record = {
-    id: `hist-${Date.now()}`,
-    programId: activeSession.programId,
-    programName: activeSession.programName,
-    level: activeSession.level,
-    completedAt: Date.now(),
-    durationSeconds: durationSec,
-    totalSets: completedSets,
-    totalVolume: Math.round(totalVolume),
-    notes: "",
-    exercises: activeSession.exercises.map((ex) => ({
-      id: ex.id || "",
-      name: ex.name,
-      muscle: ex.muscle || "",
-      sets: ex.sets
-    }))
-  };
+  function renderPicker() {
+    const cards = allPrograms.map((p) => `
+      <div class="picker-item">
+        <div>
+          <h3 style="color: #e50914; margin-bottom: 4px;">${esc(p.name)}</h3>
+          <p class="muted">Level: ${esc(p.level || "Custom")} &bull; ${(p.exercises || []).length} exercises</p>
+        </div>
+        <button type="button" class="btn-red" data-pick-id="${esc(p.id)}">Start Workout</button>
+      </div>
+    `).join("");
 
-  const historyList = safeParse(STORAGE_KEYS.HISTORY, []);
-  historyList.unshift(record);
-  localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyList));
-  lastSavedHistoryId = record.id;
-
-  summaryProgramName.textContent = record.programName;
-  summaryDuration.textContent = formatDuration(durationSec);
-  summaryVolume.textContent = `${record.totalVolume.toLocaleString()} kg`;
-  summarySets.textContent = String(completedSets);
-  summaryExercises.textContent = String(activeSession.exercises.length);
-  summaryNotes.value = "";
-
-  activeSession = null;
-  persistSession();
-  stopRestInterval();
-  clearInterval(elapsedInterval);
-  navLiveBadge.hidden = true;
-
-  openModal(summaryModal);
-});
-
-summaryNotes.addEventListener("input", saveSessionNotes);
-summaryProgramsLink.addEventListener("click", saveSessionNotes);
-summaryHistoryLink.addEventListener("click", saveSessionNotes);
-
-[addExerciseModal, discardModal].forEach((modal) => {
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal(modal);
-  });
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    if (addExerciseModal.classList.contains("open")) closeModal(addExerciseModal);
-    if (discardModal.classList.contains("open")) closeModal(discardModal);
+    app.innerHTML = `
+      <div class="card">
+        <h2>Choose a Program</h2>
+        <p class="muted">Select a split below to begin your session.</p>
+        <div class="picker-grid">${cards}</div>
+      </div>
+    `;
   }
-});
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = primaryNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
+  // Event Delegation: نراقب الأحداث على العنصر الأب (#app) بدلاً من ربط مستمع لكل زر أو حقل على حدة
+  app.addEventListener("input", (e) => {
+    if (!e.target.classList.contains("num-input")) return;
+    const row = e.target.closest(".row");
+    exercises[Number(row.dataset.ex)].sets[Number(row.dataset.set)][e.target.dataset.field] = e.target.value;
+  });
 
-/* ==========================================
-   INITIALIZATION
-   ========================================== */
-function init() {
-  populateExercisesDatalist();
+  app.addEventListener("change", (e) => {
+    if (!e.target.classList.contains("check")) return;
+    const row = e.target.closest(".row");
+    const isDone = e.target.checked;
+    exercises[Number(row.dataset.ex)].sets[Number(row.dataset.set)].done = isDone;
+    row.classList.toggle("done", isDone);
+    if (isDone) {
+      setMsg("");
+      startRest(90);
+    }
+  });
 
-  const params = new URLSearchParams(window.location.search);
-  const urlProgramId = params.get("id");
-  const savedSession = safeParse(STORAGE_KEYS.ACTIVE_SESSION, null);
-
-  if (urlProgramId) {
-    if (savedSession && String(savedSession.programId) === String(urlProgramId)) {
-      activeSession = savedSession;
-      renderWorkspace();
+  app.addEventListener("click", (e) => {
+    const pick = e.target.closest("[data-pick-id]");
+    if (pick) {
+      const found = allPrograms.find((p) => String(p.id) === String(pick.dataset.pickId));
+      if (found) startProgram(found);
       return;
     }
 
-    const matchedProgram = getAllPrograms().find(
-      (p) => String(p.id) === String(urlProgramId)
-    );
-    if (matchedProgram) {
-      startProgramSession(matchedProgram);
+    if (e.target.id === "pause-btn") {
+      paused = !paused;
+      e.target.textContent = paused ? "Resume" : "Pause";
       return;
     }
-  }
 
-  if (savedSession && Array.isArray(savedSession.exercises)) {
-    activeSession = savedSession;
-    renderWorkspace();
-  } else {
-    renderLauncher();
-  }
-}
+    if (e.target.dataset.rest) {
+      startRest(Number(e.target.dataset.rest));
+      return;
+    }
 
-init();
+    if (e.target.id === "rest-reset") {
+      clearInterval(restTimer);
+      rest = 90;
+      const el = document.getElementById("rest-val");
+      if (el) el.textContent = fmt(rest);
+      return;
+    }
+
+    if (e.target.dataset.addSet !== undefined) {
+      const sets = exercises[Number(e.target.dataset.addSet)].sets;
+      const prev = sets[sets.length - 1];
+      sets.push({ weight: prev ? prev.weight : "", reps: prev ? prev.reps : "10", done: false });
+      renderExercises();
+      return;
+    }
+
+    if (e.target.dataset.delSet) {
+      const row = e.target.closest(".row");
+      const sets = exercises[Number(row.dataset.ex)].sets;
+      if (sets.length > 1) {
+        sets.splice(Number(row.dataset.set), 1);
+        renderExercises();
+      }
+      return;
+    }
+
+    if (e.target.id === "finish-btn") {
+      // حساب إجمالي الجولات المكتملة والحجم الكلي (الوزن × التكرارات) قبل الحفظ
+      let totalSets = 0;
+      let totalVolume = 0;
+      exercises.forEach((ex) => ex.sets.forEach((s) => {
+        if (s.done) {
+          totalSets++;
+          totalVolume += (parseFloat(s.weight) || 0) * (parseFloat(s.reps) || 0);
+        }
+      }));
+
+      if (totalSets === 0) {
+        setMsg("Complete at least 1 set before finishing your workout.");
+        return;
+      }
+
+      // unshift تضيف الجلسة الجديدة في أول القائمة لتظهر كأحدث تمرين في History
+      const history = loadArr("gymTracerWorkoutHistory");
+      history.unshift({
+        id: Date.now(),
+        programId: program.id,
+        programName: program.name,
+        level: program.level || "Custom",
+        date: new Date().toISOString(),
+        durationSeconds: elapsed,
+        totalSets,
+        totalVolume: Math.round(totalVolume),
+        exercises
+      });
+
+      localStorage.setItem("gymTracerWorkoutHistory", JSON.stringify(history));
+      clearInterval(elapsedTimer);
+      clearInterval(restTimer);
+      window.location.href = "History.html";
+    }
+  });
+
+  // قراءة قيمة ?id= من رابط الصفحة لبدء البرنامج مباشرة، وإلا عرض شاشة اختيار البرنامج
+  const id = new URLSearchParams(window.location.search).get("id");
+  const matched = allPrograms.find((p) => String(p.id) === String(id));
+  if (matched) startProgram(matched);
+  else renderPicker();
+})();
