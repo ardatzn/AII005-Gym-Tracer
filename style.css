@@ -220,3 +220,46 @@ a {
         font-size: 22px;
     }
 }
+  
+/* Builder exercise items */
+.exercise-item {
+    background-color: #202020;
+    border: 1px solid #333333;
+    border-left: 4px solid #e50914;
+    border-radius: 10px;
+    padding: 18px;
+    color: white;
+}
+
+.exercise-item h5 {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.exercise-item a {
+    color: white;
+}
+
+.exercise-item a:hover {
+    color: #e50914;
+}
+
+/* Exercise images */
+.thumb {
+    display: block;
+    border-radius: 8px;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+/* Program detail exercise cards */
+.exercise-card {
+    height: 100%;
+    margin-bottom: 0;
+    overflow: hidden;
+}
+
+.exercise-card .card-body {
+    padding: 20px;
+}
