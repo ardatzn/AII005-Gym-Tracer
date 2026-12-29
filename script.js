@@ -1,6 +1,6 @@
 
 // Gym Tracer - JavaScript
-// This file controls the program details and program builder pages.
+// This file controls the Program Details and Program Builder pages.
 
 // Shared localStorage key
 const STORAGE_KEY = "gymTracerSavedPrograms";
@@ -15,12 +15,11 @@ const samplePrograms = [
         level: "Beginner",
         duration: 3,
         exercises: [
-            { name: "Push Up", muscle: "Chest", sets: 3, reps: 12 },
-            { name: "Squat", muscle: "Legs", sets: 3, reps: 15 },
-            { name: "Plank", muscle: "Core", sets: 3, reps: 30 }
+            { id: "push-up", name: "Push-Up", muscle: "Chest", sets: 3, reps: 12 },
+            { id: "squat", name: "Back Squat", muscle: "Legs", sets: 3, reps: 15 },
+            { id: "plank", name: "Plank", muscle: "Core", sets: 3, reps: 30 }
         ]
     },
-
     {
         id: "2",
         name: "Muscle Building",
@@ -28,39 +27,45 @@ const samplePrograms = [
         level: "Intermediate",
         duration: 4,
         exercises: [
-            { name: "Bench Press", muscle: "Chest", sets: 4, reps: 10 },
-            { name: "Lat Pulldown", muscle: "Back", sets: 3, reps: 12 },
-            { name: "Shoulder Press", muscle: "Shoulders", sets: 3, reps: 10 },
-            { name: "Bicep Curl", muscle: "Arms", sets: 3, reps: 12 }
+            { id: "bench-press", name: "Bench Press", muscle: "Chest", sets: 4, reps: 10 },
+            { id: "lat-pulldown", name: "Lat Pulldown", muscle: "Back", sets: 3, reps: 12 },
+            { id: "overhead-press", name: "Overhead Press", muscle: "Shoulders", sets: 3, reps: 10 },
+            { id: "barbell-curl", name: "Barbell Curl", muscle: "Biceps", sets: 3, reps: 12 }
         ]
     },
-
     {
         id: "3",
         name: "Fat Loss Program",
-        description: "A balanced workout program with strength and cardio exercises.",
+        description: "A balanced workout program with strength and bodyweight exercises.",
         level: "All Levels",
         duration: 5,
         exercises: [
-            { name: "Jumping Jacks", muscle: "Core", sets: 3, reps: 30 },
-            { name: "Lunges", muscle: "Legs", sets: 3, reps: 12 },
-            { name: "Push Up", muscle: "Chest", sets: 3, reps: 10 },
-            { name: "Mountain Climbers", muscle: "Core", sets: 3, reps: 20 }
+            { id: "lunges", name: "Walking Lunges", muscle: "Legs", sets: 3, reps: 12 },
+            { id: "push-up", name: "Push-Up", muscle: "Chest", sets: 3, reps: 10 },
+            { id: "cable-crunch", name: "Cable Crunch", muscle: "Core", sets: 3, reps: 15 },
+            { id: "plank", name: "Plank", muscle: "Core", sets: 3, reps: 30 }
         ]
     }
 ];
 
 
+// Old exercise names are matched to the current exercise library
+const exerciseAliases = {
+    "push up": "push-up",
+    "shoulder press": "overhead-press",
+    "bicep curl": "barbell-curl",
+    "squat": "squat",
+    "lunges": "lunges"
+};
+
+
 // Get saved programs from localStorage
 function getSavedPrograms() {
-    const savedData = localStorage.getItem(STORAGE_KEY);
-
-    if (savedData === null) {
-        return [];
-    }
-
     try {
-        return JSON.parse(savedData);
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        const programs = savedData ? JSON.parse(savedData) : [];
+
+        return Array.isArray(programs) ? programs : [];
     } catch (error) {
         console.log("Could not read saved programs.");
         return [];
@@ -68,17 +73,93 @@ function getSavedPrograms() {
 }
 
 
+// Find an exercise in Aseel's exercise library
+function findCatalogExercise(exercise) {
+    if (typeof EXERCISES === "undefined" || !Array.isArray(EXERCISES)) {
+        return null;
+    }
+
+    const item = typeof exercise === "string"
+        ? { name: exercise }
+        : (exercise || {});
+
+    // First, search by exercise ID
+    if (item.id) {
+        const foundById = EXERCISES.find(function (ex) {
+            return ex.id === item.id;
+        });
+
+        if (foundById) {
+            return foundById;
+        }
+    }
+
+    // Then, search by exercise name
+    const exerciseName = (item.name || "").trim().toLowerCase();
+
+    if (exerciseName) {
+        const foundByName = EXERCISES.find(function (ex) {
+            return ex.name.toLowerCase() === exerciseName;
+        });
+
+        if (foundByName) {
+            return foundByName;
+        }
+
+        // Try the old exercise names
+        const aliasId = exerciseAliases[exerciseName];
+
+        if (aliasId) {
+            return EXERCISES.find(function (ex) {
+                return ex.id === aliasId;
+            }) || null;
+        }
+    }
+
+    return null;
+}
+
+
+// Prepare exercise data for saving and displaying
+function prepareExercise(exercise) {
+    const item = typeof exercise === "string"
+        ? { name: exercise }
+        : (exercise || {});
+
+    const matchedExercise = findCatalogExercise(item);
+
+    if (matchedExercise) {
+        return {
+            id: matchedExercise.id,
+            name: matchedExercise.name,
+            muscle: matchedExercise.muscleGroup,
+            sets: Number(item.sets) || 3,
+            reps: Number(item.reps) || 10
+        };
+    }
+
+    // Keep an old exercise if it is not in the current library
+    return {
+        id: item.id || "",
+        name: item.name || "Exercise",
+        muscle: item.muscle || item.muscleGroup || "",
+        sets: Number(item.sets) || 3,
+        reps: Number(item.reps) || 10
+    };
+}
+
+
 // Find a program by its ID
 function findProgram(programId) {
     const allPrograms = samplePrograms.concat(getSavedPrograms());
 
-    return allPrograms.find(function(program) {
+    return allPrograms.find(function (program) {
         return String(program.id) === String(programId);
     });
 }
 
 
-// Show program information on the details page
+// Display program information on the details page
 function displayProgramDetails() {
     const nameElement = document.getElementById("programName");
     const exerciseList = document.getElementById("exerciseList");
@@ -96,44 +177,87 @@ function displayProgramDetails() {
 
     if (!program) {
         nameElement.textContent = "Program Not Found";
+        descriptionElement.textContent = "The selected program could not be found.";
         exerciseList.textContent = "This program does not exist.";
         return;
     }
 
     // Display program information
     nameElement.textContent = program.name;
+    descriptionElement.textContent =
+        program.description || "Personal workout program.";
 
-descriptionElement.textContent =
-    program.description || "Personal workout program.";
+    const levelElement = document.getElementById("programLevel");
+    const durationElement = document.getElementById("programDuration");
 
-    document.getElementById("programLevel").textContent = program.level;
+    if (levelElement) {
+        levelElement.textContent = program.level || "Custom";
+    }
 
-    document.getElementById("programDuration").textContent =
-        program.duration + " Days / Week";
+    if (durationElement) {
+        durationElement.textContent =
+            (program.duration || 3) + " Days / Week";
+    }
 
     // Clear old exercise information
     exerciseList.innerHTML = "";
 
     // Display each exercise
-    program.exercises.forEach(function(exercise) {
+    (program.exercises || []).forEach(function (item) {
+        const exercise = prepareExercise(item);
+        const catalogExercise = findCatalogExercise(exercise);
+
         const exerciseBox = document.createElement("div");
-        exerciseBox.className = "exercise-item";
+        exerciseBox.className = "col-12 col-md-6 col-lg-4";
 
-        const exerciseName = document.createElement("h5");
-        exerciseName.textContent = exercise.name;
+        let movementImage = "";
+        let muscleImage = "";
 
-        const muscleName = document.createElement("p");
-        muscleName.className = "mb-1";
-        muscleName.textContent = "Muscle: " + exercise.muscle;
+        // Use the shared image functions from exercises.js
+        if (catalogExercise && typeof thumbHTML === "function") {
+            movementImage = `
+                <div class="mb-3">
+                    <p class="small text-muted mb-2">Exercise</p>
+                    ${thumbHTML(catalogExercise, 110)}
+                </div>
+            `;
+        }
 
-        const exerciseInfo = document.createElement("p");
-        exerciseInfo.className = "mb-0";
-        exerciseInfo.textContent =
-            exercise.sets + " Sets x " + exercise.reps + " Reps";
+        if (catalogExercise && typeof muscleCropHTML === "function") {
+            muscleImage = `
+                <div class="mb-3">
+                    <p class="small text-muted mb-2">Muscle Group</p>
+                    ${muscleCropHTML(catalogExercise, 110)}
+                </div>
+            `;
+        }
 
-        exerciseBox.appendChild(exerciseName);
-        exerciseBox.appendChild(muscleName);
-        exerciseBox.appendChild(exerciseInfo);
+        const nameHTML = exercise.id
+            ? `<a href="exercise.html?id=${encodeURIComponent(exercise.id)}">${exercise.name}</a>`
+            : exercise.name;
+
+        exerciseBox.innerHTML = `
+            <div class="card exercise-card h-100">
+                <div class="card-body">
+
+                    <div class="d-flex flex-wrap gap-3">
+                        ${movementImage}
+                        ${muscleImage}
+                    </div>
+
+                    <h5 class="card-title">${nameHTML}</h5>
+
+                    <p class="mb-1">
+                        Muscle: ${exercise.muscle}
+                    </p>
+
+                    <p class="mb-0">
+                        ${exercise.sets} Sets x ${exercise.reps} Reps
+                    </p>
+
+                </div>
+            </div>
+        `;
 
         exerciseList.appendChild(exerciseBox);
     });
@@ -142,7 +266,7 @@ descriptionElement.textContent =
     const customizeButton = document.getElementById("customizeButton");
 
     if (customizeButton) {
-        customizeButton.href = "builder.html?id=" + program.id;
+        customizeButton.href = "builder.html?id=" + encodeURIComponent(program.id);
     }
 }
 
@@ -151,14 +275,57 @@ descriptionElement.textContent =
 let myExercises = [];
 
 
-// Load a selected program into the builder page
-function loadProgramToBuilder() {
-    const programNameInput = document.getElementById("programName");
+// Fill the exercise dropdown with Aseel's exercise library
+function populateExerciseOptions() {
+    const exerciseInput = document.getElementById("exerciseName");
 
-    // Check if this is the builder page
-    if (!programNameInput) {
+    if (!exerciseInput || typeof EXERCISES === "undefined") {
         return;
     }
+
+    exerciseInput.innerHTML = '<option value="">Select an exercise</option>';
+
+    EXERCISES.forEach(function (exercise) {
+        const option = document.createElement("option");
+
+        option.value = exercise.id;
+        option.textContent = exercise.name;
+
+        exerciseInput.appendChild(option);
+    });
+}
+
+
+// Update the muscle group when an exercise is selected
+function updateSelectedExercise() {
+    const exerciseInput = document.getElementById("exerciseName");
+    const muscleInput = document.getElementById("exerciseMuscle");
+
+    if (!exerciseInput || !muscleInput) {
+        return;
+    }
+
+    const selectedExercise = EXERCISES.find(function (exercise) {
+        return exercise.id === exerciseInput.value;
+    });
+
+    muscleInput.value = selectedExercise
+        ? selectedExercise.muscleGroup
+        : "";
+}
+
+
+// Load a selected program into the builder page
+function loadProgramToBuilder() {
+
+    // Check if this is the builder page
+    const exerciseNameInput = document.getElementById("exerciseName");
+
+    if (!exerciseNameInput) {
+        return;
+    }
+
+    const programNameInput = document.getElementById("programName");
 
     const urlParameters = new URLSearchParams(window.location.search);
     const programId = urlParameters.get("id");
@@ -171,20 +338,28 @@ function loadProgramToBuilder() {
     const program = findProgram(programId);
 
     if (!program) {
+        alert("The selected program could not be found.");
         return;
     }
 
     // Fill the form with the selected program
     programNameInput.value = program.name;
 
-    document.getElementById("programLevel").value =
-        program.level === "All Levels" ? "Intermediate" : program.level;
+    const levelInput = document.getElementById("programLevel");
+    const durationInput = document.getElementById("programDuration");
 
-    document.getElementById("programDuration").value = program.duration;
+    if (levelInput) {
+        levelInput.value =
+            program.level === "All Levels" ? "Intermediate" : program.level;
+    }
+
+    if (durationInput) {
+        durationInput.value = String(program.duration || 3);
+    }
 
     // Make a separate copy of the exercises
-    myExercises = program.exercises.map(function(exercise) {
-        return { ...exercise };
+    myExercises = (program.exercises || []).map(function (exercise) {
+        return prepareExercise(exercise);
     });
 
     displayExercises();
@@ -198,17 +373,22 @@ function addExercise() {
     const setsInput = document.getElementById("exerciseSets");
     const repsInput = document.getElementById("exerciseReps");
 
-    const exerciseName = nameInput.value.trim();
-    const muscle = muscleInput.value;
+    const exerciseId = nameInput.value;
+
+    const selectedExercise = EXERCISES.find(function (exercise) {
+        return exercise.id === exerciseId;
+    });
+
     const sets = Number(setsInput.value);
     const reps = Number(repsInput.value);
 
-    // Check the form values
-    if (exerciseName === "") {
-        alert("Please enter an exercise name.");
+    // Check the exercise selection
+    if (!selectedExercise) {
+        alert("Please select an exercise.");
         return;
     }
 
+    // Check sets and reps
     if (!Number.isInteger(sets) || sets < 1 ||
         !Number.isInteger(reps) || reps < 1) {
         alert("Sets and reps must be positive whole numbers.");
@@ -217,16 +397,18 @@ function addExercise() {
 
     // Create a new exercise object
     const newExercise = {
-        name: exerciseName,
-        muscle: muscle,
+        id: selectedExercise.id,
+        name: selectedExercise.name,
+        muscle: selectedExercise.muscleGroup,
         sets: sets,
         reps: reps
     };
 
     myExercises.push(newExercise);
 
-    // Clear the exercise name field
+    // Clear the exercise selection
     nameInput.value = "";
+    muscleInput.value = "";
 
     // Update the exercise list
     displayExercises();
@@ -245,6 +427,7 @@ function displayExercises() {
 
     if (myExercises.length === 0) {
         const emptyMessage = document.createElement("p");
+
         emptyMessage.className = "text-muted";
         emptyMessage.textContent = "No exercises added yet.";
 
@@ -253,16 +436,32 @@ function displayExercises() {
     }
 
     // Create a box for every exercise
-    myExercises.forEach(function(exercise, index) {
+    myExercises.forEach(function (exercise, index) {
         const exerciseBox = document.createElement("div");
-        exerciseBox.className = "exercise-item d-flex justify-content-between align-items-center flex-wrap gap-2";
+
+        exerciseBox.className =
+            "exercise-item d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3";
 
         const exerciseInfo = document.createElement("div");
 
         const exerciseName = document.createElement("h5");
-        exerciseName.textContent = exercise.name;
+
+        if (exercise.id) {
+            const exerciseLink = document.createElement("a");
+
+            exerciseLink.href =
+                "exercise.html?id=" + encodeURIComponent(exercise.id);
+
+            exerciseLink.textContent = exercise.name;
+            exerciseLink.className = "text-decoration-none";
+
+            exerciseName.appendChild(exerciseLink);
+        } else {
+            exerciseName.textContent = exercise.name;
+        }
 
         const exerciseDetails = document.createElement("p");
+
         exerciseDetails.className = "mb-0 text-muted";
         exerciseDetails.textContent =
             exercise.muscle + " | " +
@@ -274,10 +473,11 @@ function displayExercises() {
 
         // Create the remove button
         const removeButton = document.createElement("button");
+
         removeButton.className = "btn btn-danger btn-sm";
         removeButton.textContent = "Remove";
 
-        removeButton.addEventListener("click", function() {
+        removeButton.addEventListener("click", function () {
             removeExercise(index);
         });
 
@@ -324,7 +524,7 @@ function saveProgram() {
     const urlParameters = new URLSearchParams(window.location.search);
     const selectedId = urlParameters.get("id");
 
-    const existingIndex = savedPrograms.findIndex(function(program) {
+    const existingIndex = savedPrograms.findIndex(function (program) {
         return String(program.id) === String(selectedId);
     });
 
@@ -335,7 +535,9 @@ function saveProgram() {
         description: "Personal workout program.",
         level: levelInput.value,
         duration: Number(durationInput.value),
-        exercises: myExercises
+        exercises: myExercises.map(function (exercise) {
+            return { ...exercise };
+        })
     };
 
     // Update the program or add a new one
@@ -351,13 +553,23 @@ function saveProgram() {
     alert("Your program has been saved successfully!");
 
     // Open the saved program details
-    window.location.href = "program.html?id=" + newProgram.id;
+    window.location.href = "program.html?id=" + encodeURIComponent(newProgram.id);
 }
 
 
 // Run the correct functions when the page loads
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Prepare the exercise selection
+    populateExerciseOptions();
+
+    const exerciseInput = document.getElementById("exerciseName");
+
+    if (exerciseInput) {
+        exerciseInput.addEventListener("change", updateSelectedExercise);
+    }
+
+    // Load the correct page
     displayProgramDetails();
     loadProgramToBuilder();
 });
- 
