@@ -1,255 +1,426 @@
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Program Library - Gym Tracer</title>
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Our own CSS file -->
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-
-            <a class="navbar-brand" href="programs.html">Gym Tracer</a>
-
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navbarMenu"
-                aria-controls="navbarMenu" aria-expanded="false"
-                aria-label="Toggle navigation">
-
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarMenu">
-
-                <ul class="navbar-nav ms-auto">
-
-                    <li class="nav-item">
-                        <a class="nav-link active" href="programs.html">
-                            Program Library
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="builder.html">
-                            Program Builder
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="map.html">
-                            Muscle Map
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="exercises.html">
-                            Exercises
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="my-programs.html">
-                            My Programs
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="History.html">
-                            History
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="muscles.html">
-                            Analytics
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="progress.html">
-                            Progress
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="streak.html">
-                            Streaks
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </div>
-    </nav>
-
-
-    <!-- Main Content -->
-    <div class="container main-container">
-
-        <h1 class="page-title">Workout Program Library</h1>
-
-        <p class="page-description">
-            Choose a workout program that matches your fitness goals.
-        </p>
-
-
-        <!-- Program Cards -->
-        <div class="row g-4">
-
-            <!-- Program 1 -->
-            <div class="col-md-6 col-lg-4">
-
-                <div class="card program-card shadow-sm">
-
-                    <div class="card-body">
-
-                        <span class="badge text-bg-success mb-3">
-                            Beginner
-                        </span>
-
-                        <h5 class="card-title">Beginner Full Body</h5>
-
-                        <p class="card-text">
-                            A simple workout program for people who are
-                            new to the gym.
-                        </p>
-
-                        <p>
-                            <strong>Duration:</strong> 3 Days / Week
-                        </p>
-
-                        <p>
-                            <strong>Level:</strong> Beginner
-                        </p>
-
-                        <a href="program.html?id=1" class="btn btn-gym">
-                            View Program
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Program 2 -->
-            <div class="col-md-6 col-lg-4">
-
-                <div class="card program-card shadow-sm">
-
-                    <div class="card-body">
-
-                        <span class="badge text-bg-primary mb-3">
-                            Intermediate
-                        </span>
-
-                        <h5 class="card-title">Muscle Building</h5>
-
-                        <p class="card-text">
-                            A workout program focused on building muscle
-                            and improving strength.
-                        </p>
-
-                        <p>
-                            <strong>Duration:</strong> 4 Days / Week
-                        </p>
-
-                        <p>
-                            <strong>Level:</strong> Intermediate
-                        </p>
-
-                        <a href="program.html?id=2" class="btn btn-gym">
-                            View Program
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Program 3 -->
-            <div class="col-md-6 col-lg-4">
-
-                <div class="card program-card shadow-sm">
-
-                    <div class="card-body">
-
-                        <span class="badge text-bg-warning mb-3">
-                            All Levels
-                        </span>
-
-                        <h5 class="card-title">Fat Loss Program</h5>
-
-                        <p class="card-text">
-                            A balanced workout program that combines
-                            strength training and cardio.
-                        </p>
-
-                        <p>
-                            <strong>Duration:</strong> 5 Days / Week
-                        </p>
-
-                        <p>
-                            <strong>Level:</strong> All Levels
-                        </p>
-
-                        <a href="program.html?id=3" class="btn btn-gym">
-                            View Program
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Create Your Own Program -->
-        <div class="text-center mt-5">
-
-            <h3>Create Your Own Workout</h3>
-
-            <p>
-                You can also create a personal workout program
-                based on your own goals.
-            </p>
-
-            <a href="builder.html" class="btn btn-gym btn-lg">
-                Create Program
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Our JavaScript file -->
-    <script src="script.js"></script>
-
-    <!-- Shared footer -->
-    <script src="footer.js"></script>
-
-</body>
-</html>
+/* =====================================
+   GYM TRACER - DARK RED THEME
+   Main CSS File
+===================================== */
+
+/* General page settings */
+body {
+    background-color: #0b0b0b;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #111111;
+    border-bottom: 2px solid #e50914;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: #cccccc !important;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #e50914 !important;
+}
+
+/* Main content */
+.main-container {
+    max-width: 1150px;
+    margin: 55px auto;
+    min-height: 65vh;
+}
+
+.page-title {
+    color: white;
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.page-description {
+    color: #999999;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+/* Cards */
+.card {
+    background-color: #191919;
+    color: white;
+    border: 1px solid #303030;
+    border-top: 4px solid #e50914;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #e50914;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card h4,
+.card h5 {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Program cards */
+.program-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.program-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.program-card .btn {
+    margin-top: auto;
+}
+
+/* Exercise cards */
+.exercise-card {
+    background-color: #202020;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+/* Form labels */
+.form-label {
+    color: #dddddd;
+    font-weight: 500;
+}
+
+/* Form inputs */
+.form-control,
+.form-select {
+    background-color: #252525;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.form-control::placeholder {
+    color: #888888;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #252525;
+    color: white;
+    border-color: #e50914;
+    box-shadow: 0 0 0 0.2rem rgba(229, 9, 20, 0.2);
+}
+
+/* Dropdown options */
+.form-select option {
+    background-color: #252525;
+    color: white;
+}
+
+/* Buttons */
+.btn-gym {
+    background-color: #e50914;
+    color: white;
+    border: 1px solid #e50914;
+    border-radius: 9px;
+    padding: 11px 22px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-gym:hover {
+    background-color: #b80710;
+    border-color: #b80710;
+    color: white;
+    transform: scale(1.03);
+}
+
+/* Bootstrap button adjustments */
+.btn-outline-secondary {
+    color: #cccccc;
+    border-color: #666666;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #e50914;
+    border-color: #e50914;
+    color: white;
+}
+
+/* Badges */
+.badge {
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+/* Text colors */
+.text-muted {
+    color: #999999 !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #111111;
+    border-top: 2px solid #e50914;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+}
+
+/* Mobile design */
+@media (max-width: 768px) {
+
+    .main-container {
+        margin: 30px auto;
+        padding: 0 18px;
+    }
+
+    .page-title {
+        font-size: 29px;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+
+    .navbar-brand {
+        font-size: 22px;
+    }
+}
+  
+/* Builder exercise items */
+.exercise-item {
+    background-color: #202020;
+    border: 1px solid #333333;
+    border-left: 4px solid #e50914;
+    border-radius: 10px;
+    padding: 18px;
+    color: white;
+}
+
+.exercise-item h5 {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.exercise-item a {
+    color: white;
+}
+
+.exercise-item a:hover {
+    color: #e50914;
+}
+
+/* Exercise images */
+.thumb {
+    display: block;
+    border-radius: 8px;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+/* Program detail exercise cards */
+.exercise-card {
+    height: 100%;
+    margin-bottom: 0;
+    overflow: hidden;
+}
+
+.exercise-card .card-body {
+    padding: 20px;
+}
+
+
+/* =====================================
+   PROGRAM LIBRARY - NEW DESIGN
+===================================== */
+
+/* Search and filter section */
+.program-filter-card {
+    background-color: #191919;
+    border: 1px solid #333333;
+    border-top: 4px solid #e50914;
+    border-radius: 14px;
+}
+
+.program-filter-card h4 {
+    color: white;
+    font-weight: bold;
+}
+
+
+/* Program library cards */
+.program-library-card {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    background-color: #191919;
+    border: 1px solid #333333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.program-library-card:hover {
+    transform: translateY(-6px);
+    border-color: #e50914;
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.18);
+}
+
+
+/* Program card image area */
+.program-library-image {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background-color: #252525;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Exercise photographs */
+.program-library-image .thumb {
+    display: block;
+    width: 100% !important;
+    height: 210px !important;
+    max-width: none;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+
+/* Placeholder if an image is unavailable */
+.program-image-placeholder {
+    width: 100%;
+    height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #191919, #3a1010);
+    color: #e50914;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+/* Program card content */
+.program-library-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 22px;
+}
+
+.program-library-card .card-title {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.program-library-card .card-text {
+    color: #aaaaaa !important;
+    line-height: 1.6;
+}
+
+.program-card-info {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.program-library-card .btn-gym {
+    margin-top: 10px;
+}
+
+
+/* Program level badges */
+.program-library-card .badge {
+    font-size: 11px;
+    padding: 8px 11px;
+}
+
+
+/* Program count */
+#programCount {
+    font-size: 13px;
+    padding: 9px 13px;
+}
+
+
+/* Filter controls */
+.program-filter-card .form-label {
+    color: #dddddd;
+    font-weight: bold;
+}
+
+.program-filter-card .form-control,
+.program-filter-card .form-select {
+    min-height: 46px;
+}
+
+
+/* Search focus */
+#programSearch:focus {
+    border-color: #e50914;
+    box-shadow: 0 0 0 0.2rem rgba(229, 9, 20, 0.2);
+}
+
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+
+    .program-library-image,
+    .program-library-image .thumb,
+    .program-image-placeholder {
+        height: 190px !important;
+    }
+
+    .program-library-card .card-body {
+        padding: 18px;
+    }
+
+    .program-library-card .card-title {
+        font-size: 19px;
+    }
+
+    .program-filter-card .card-body {
+        padding: 18px;
+    }
+
+}
