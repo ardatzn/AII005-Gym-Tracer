@@ -263,3 +263,164 @@ a {
 .exercise-card .card-body {
     padding: 20px;
 }
+
+
+/* =====================================
+   PROGRAM LIBRARY - NEW DESIGN
+===================================== */
+
+/* Search and filter section */
+.program-filter-card {
+    background-color: #191919;
+    border: 1px solid #333333;
+    border-top: 4px solid #e50914;
+    border-radius: 14px;
+}
+
+.program-filter-card h4 {
+    color: white;
+    font-weight: bold;
+}
+
+
+/* Program library cards */
+.program-library-card {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    background-color: #191919;
+    border: 1px solid #333333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.program-library-card:hover {
+    transform: translateY(-6px);
+    border-color: #e50914;
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.18);
+}
+
+
+/* Program card image area */
+.program-library-image {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background-color: #252525;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Exercise photographs */
+.program-library-image .thumb {
+    display: block;
+    width: 100% !important;
+    height: 210px !important;
+    max-width: none;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+
+/* Placeholder if an image is unavailable */
+.program-image-placeholder {
+    width: 100%;
+    height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #191919, #3a1010);
+    color: #e50914;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+/* Program card content */
+.program-library-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 22px;
+}
+
+.program-library-card .card-title {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.program-library-card .card-text {
+    color: #aaaaaa !important;
+    line-height: 1.6;
+}
+
+.program-card-info {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.program-library-card .btn-gym {
+    margin-top: 10px;
+}
+
+
+/* Program level badges */
+.program-library-card .badge {
+    font-size: 11px;
+    padding: 8px 11px;
+}
+
+
+/* Program count */
+#programCount {
+    font-size: 13px;
+    padding: 9px 13px;
+}
+
+
+/* Filter controls */
+.program-filter-card .form-label {
+    color: #dddddd;
+    font-weight: bold;
+}
+
+.program-filter-card .form-control,
+.program-filter-card .form-select {
+    min-height: 46px;
+}
+
+
+/* Search focus */
+#programSearch:focus {
+    border-color: #e50914;
+    box-shadow: 0 0 0 0.2rem rgba(229, 9, 20, 0.2);
+}
+
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+
+    .program-library-image,
+    .program-library-image .thumb,
+    .program-image-placeholder {
+        height: 190px !important;
+    }
+
+    .program-library-card .card-body {
+        padding: 18px;
+    }
+
+    .program-library-card .card-title {
+        font-size: 19px;
+    }
+
+    .program-filter-card .card-body {
+        padding: 18px;
+    }
+
+}
