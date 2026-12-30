@@ -1,6 +1,7 @@
 (function () {
   const menu = document.getElementById("gt-navbar");
   if (!menu) return;
+  document.body.insertBefore(menu, document.body.firstChild);
 
   const links = [
     ["Home", "index.html"],
