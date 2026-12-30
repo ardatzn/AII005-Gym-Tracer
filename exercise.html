@@ -1,9 +1,10 @@
-// Owner: Aseel
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="navbar.css">
   <title>Exercise Details | Gym Tracer</title>
   <style>
     :root {
@@ -41,9 +42,6 @@
     iframe, video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #000; }
     .video-link { margin-top: 10px; font-size: 0.9rem; }
   </style>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="navbar.css">
-  <script src="navbar.js" defer></script>
 </head>
 <body class="gt-nav-page">
   <div id="gt-navbar"></div>
@@ -53,7 +51,7 @@
   <script>
     const content = document.getElementById("content");
 
-    // Read the id from the address
+    // Read the id from the address, e.g. details.html?id=bench-press
     const id = new URLSearchParams(location.search).get("id");
     const exercise = EXERCISES.find(ex => ex.id === id);
 
@@ -90,6 +88,7 @@
     }
   </script>
   <script src="back.js" data-to="exercises.html"></script>
+  <script src="navbar.js"></script>
   <script src="footer.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 const REPO_URL = "https://github.com/ardatzn/AII005-Gym-Tracer";
 
 const TEAM = [
-  { name: "Judith", pages: "Home, Dashboard, Profile & Goals",                  github: "judith-username" },
+  { name: "Judith", pages: "Home, Dashboard, Profile & Goals",                  github: "20225455-collab" },
   { name: "Aseel",  pages: "Muscle Map, Exercise Library, Exercise Details",    github: "asseeel" },
   { name: "Civan",  pages: "Program Library, Program Details, Program Builder", github: "SMAKEL7" },
   { name: "Ahmed",  pages: "My Programs, Active Workout, Workout History",      github: "AHMED89889689896786787878678" },
