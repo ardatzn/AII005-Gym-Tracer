@@ -40,16 +40,12 @@
     .go { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 6px; }
     .all { margin-top: 20px; }
   </style>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="navbar.css">
+  <script src="navbar.js" defer></script>
 </head>
-<body>
-  <nav aria-label="Gym Tracer pages" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:12px 20px;border-bottom:1px solid #333;">
-    <a style="color:#f4f4f4;" href="map.html" aria-current="page">Muscle Map</a>
-    <a style="color:#f4f4f4;" href="exercises.html">Exercises</a>
-    <a style="color:#f4f4f4;" href="programs.html">Programs</a>
-    <a style="color:#f4f4f4;" href="my-programs.html">My Programs</a>
-    <a style="color:#f4f4f4;" href="History.html">History</a>
-    <a style="color:#f4f4f4;" href="muscles.html">Muscle Analytics</a>
-  </nav>
+<body class="gt-nav-page">
+  <div id="gt-navbar"></div>
   <main>
     <h1>Muscle Map</h1>
     <p class="sub">Click a muscle to see its exercises.</p>
