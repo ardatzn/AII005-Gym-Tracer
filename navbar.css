@@ -1,0 +1,104 @@
+body.gt-nav-page { margin: 0; }
+
+#gt-navbar {
+  box-sizing: border-box;
+  background: #111;
+  border-bottom: 2px solid #e50914;
+  color: #f5f5f5;
+  text-align: left;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+#gt-navbar .gt-navbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 14px 20px;
+  margin: 0 auto;
+  max-width: 1440px;
+  box-sizing: border-box;
+}
+
+#gt-navbar .gt-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  padding: 0;
+}
+
+#gt-navbar .gt-nav-brand img {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+#gt-navbar .gt-nav-links {
+  display: flex;
+  flex: 1 1 600px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#gt-navbar a,
+#gt-navbar summary {
+  display: block;
+  margin: 0;
+  padding: 7px 9px;
+  color: #f5f5f5;
+  font-size: 14px;
+  font-weight: normal;
+  text-decoration: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#gt-navbar .gt-nav-brand { font-size: 18px; font-weight: bold; }
+
+#gt-navbar a[aria-current="page"],
+#gt-navbar a:hover,
+#gt-navbar summary:hover {
+  background: #e50914;
+  color: #fff;
+}
+
+#gt-navbar a:focus-visible,
+#gt-navbar summary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#gt-navbar .gt-quick-start {
+  position: relative;
+}
+
+#gt-navbar .gt-quick-start div {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  right: 0;
+  min-width: 110px;
+  background: #191919;
+  border: 1px solid #e50914;
+  border-radius: 5px;
+  padding: 4px;
+}
+
+body.gt-home-layout { flex-direction: column; justify-content: flex-start; }
+#gt-navbar.gt-inset-home { align-self: stretch; margin: -20px -20px 20px; }
+#gt-navbar.gt-inset-dashboard, #gt-navbar.gt-inset-profile { margin: -30px -30px 30px; }
+#gt-navbar.gt-inset-analytics { margin: -40px -16px 40px; }
+
+@media (max-width: 600px) {
+  #gt-navbar.gt-inset-profile { margin: -15px -15px 15px; }
+  #gt-navbar .gt-navbar { padding: 12px; }
+  #gt-navbar .gt-nav-links a { flex: 1 1 100px; }
+  #gt-navbar .gt-quick-start div { right: auto; left: 0; }
+}
