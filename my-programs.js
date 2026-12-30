@@ -11,6 +11,16 @@
   const grid = document.getElementById("programs-grid");
   const bar = document.getElementById("level-filters");
   let level = "All";
+  [...new Set(programs.map(p => p.level || "Custom"))].forEach(value => {
+    if ([...bar.querySelectorAll("[data-level]")].some(b=>b.dataset.level===value)) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn-outline-danger btn-sm rounded-pill px-3";
+    button.dataset.level = value;
+    button.textContent = value;
+    bar.appendChild(button);
+  });
+
 
   const render = () => {
     const list = level === "All" ? programs : programs.filter((p) => (p.level || "Custom").toLowerCase() === level.toLowerCase());

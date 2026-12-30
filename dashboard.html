@@ -1,62 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gym Tracker Dashboard</title>
-
-    <link rel="stylesheet" href="dashboard.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Gym Tracer</title>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="dashboard.css">
   <script src="navbar.js" defer></script>
 </head>
-
 <body class="gt-nav-page">
-    <div id="gt-navbar" class="gt-inset-dashboard"></div>
-
-    <div class="dashboard">
-
-        <h1>My Dashboard</h1>
-        <p class="subtitle">
-            Welcome back! Keep working towards your goals.
-        </p>
-
-        <div class="stats">
-
-            <div class="card">
-                <h3>Weekly Goal</h3>
-                <p>3</p>
-            </div>
-
-            <div class="card">
-                <h3>Completed Workouts</h3>
-                <p>2</p>
-            </div>
-
-            <div class="card">
-                <h3>Remaining Workouts</h3>
-                <p>1</p>
-            </div>
-
-        </div>
-
-        <div class="progress-section">
-            <h2>Weekly Progress</h2>
-
-            <div class="progress-bar">
-                <div class="progress"></div>
-            </div>
-
-            <p>60% completed</p>
-        </div>
-
-        <div class="buttons">
-            <a href="index.html">Home</a>
-            <a href="profile.html">Profile & Goals</a>
-            
-        </div>
-
+  <div id="gt-navbar"></div>
+  <main class="dashboard">
+    <span class="gt-eyebrow">Your training overview</span>
+    <h1 id="dashboard-title">My Dashboard</h1>
+    <p class="subtitle" id="week-label">Your weekly goal and workout activity.</p>
+    <div class="gt-grid stats">
+      <article class="gt-stat"><h3>Weekly Goal</h3><strong id="goal"></strong><p class="note">Training days</p></article>
+      <article class="gt-stat"><h3>Training Days</h3><strong id="completed"></strong><p class="note">This week</p></article>
+      <article class="gt-stat"><h3>Days Remaining</h3><strong id="remaining"></strong><p class="note">To reach your goal</p></article>
     </div>
-
+    <section class="gt-panel"><h2>Weekly Progress</h2><div class="gt-track"><div id="weekly-bar"></div></div><p id="weekly-percent"></p><div class="gt-actions"><a class="gt-button" href="active-workout.html">Start Workout</a><a class="gt-button secondary" href="profile.html">Edit Goals</a></div></section>
+    <section class="gt-panel"><h2>Recent Workouts</h2><div id="recent-workouts"></div><a href="History.html">View workout history →</a></section>
+  </main>
+  <script src="training-data.js"></script>
+  <script src="analytics.js"></script>
+  <script src="footer.js"></script>
 </body>
 </html>

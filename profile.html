@@ -8,12 +8,13 @@
     <meta name="viewport"
     content="width=device-width, initial-scale=1.0">
 
-    <title>Gym Tracker - Profile & Goals</title>
+    <title>Gym Tracer - Profile & Goals</title>
 
     <link rel="stylesheet" href="profile.css">
 
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="theme.css">
   <script src="navbar.js" defer></script>
 </head>
 
@@ -37,7 +38,7 @@
 
         <!-- PERSONAL INFORMATION -->
 
-        <section class="personal-info">
+        <section class="personal-info gt-panel">
 
             <h2>Personal Information</h2>
 
@@ -56,7 +57,7 @@
                 <label for="age">Age</label>
 
                 <input type="number"
-                id="age"
+                id="age" min="1" max="120"
                 placeholder="Enter your age">
 
             </div>
@@ -66,7 +67,7 @@
 
         <!-- FITNESS GOALS SECTION -->
 
-        <section class="fitness-goals">
+        <section class="fitness-goals gt-panel">
 
             <h2>Set Your Fitness Goals</h2>
 
@@ -104,11 +105,11 @@
 
             </div>
 
-            <button onclick="saveGoal()">
+            <button class="gt-button" onclick="saveGoal()">
                 Save My Goals
             </button>
 
-            <p id="message"></p>
+            <p id="message" role="status"></p><p class="note">Saved locally in your browser. No sign-in required.</p>
 
         </section>
 
@@ -128,16 +129,13 @@
 
     <!-- FOOTER SECTION -->
 
-    <footer class="footer">
-
-        <p>© 2026 Gym Tracker. All Rights Reserved.</p>
-
-    </footer>
+    
 
 
     <!-- JAVASCRIPT -->
 
     <script src="profile.js"></script>
 
+  <script src="footer.js"></script>
 </body>
 </html>

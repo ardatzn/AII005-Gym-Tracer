@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="theme.css">
     <script src="navbar.js" defer></script>
 </head>
 
@@ -34,121 +35,15 @@
         </p>
 
 
-        <!-- Program Cards -->
-        <div class="row g-4">
-
-            <!-- Program 1 -->
-            <div class="col-md-6 col-lg-4">
-
-                <div class="card program-card shadow-sm">
-
-                    <div class="card-body">
-
-                        <span class="badge text-bg-success mb-3">
-                            Beginner
-                        </span>
-
-                        <h5 class="card-title">Beginner Full Body</h5>
-
-                        <p class="card-text">
-                            A simple workout program for people who are
-                            new to the gym.
-                        </p>
-
-                        <p>
-                            <strong>Duration:</strong> 3 Days / Week
-                        </p>
-
-                        <p>
-                            <strong>Level:</strong> Beginner
-                        </p>
-
-                        <a href="program.html?id=1" class="btn btn-gym">
-                            View Program
-                        </a>
-
-                    </div>
-
-                </div>
-
+        <section class="gt-panel">
+            <div class="gt-grid">
+                <label>Search<input class="gt-field" id="programSearch" type="search" placeholder="Search programs"></label>
+                <label>Level<select class="gt-field" id="levelFilter"><option>All</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>All Levels</option><option>Custom</option></select></label>
+                <label>Focus<select class="gt-field" id="focusFilter"><option>All</option><option>Full Body</option><option>Upper Body</option><option>Push</option><option>Pull</option><option>Legs</option></select></label>
             </div>
-
-
-            <!-- Program 2 -->
-            <div class="col-md-6 col-lg-4">
-
-                <div class="card program-card shadow-sm">
-
-                    <div class="card-body">
-
-                        <span class="badge text-bg-primary mb-3">
-                            Intermediate
-                        </span>
-
-                        <h5 class="card-title">Muscle Building</h5>
-
-                        <p class="card-text">
-                            A workout program focused on building muscle
-                            and improving strength.
-                        </p>
-
-                        <p>
-                            <strong>Duration:</strong> 4 Days / Week
-                        </p>
-
-                        <p>
-                            <strong>Level:</strong> Intermediate
-                        </p>
-
-                        <a href="program.html?id=2" class="btn btn-gym">
-                            View Program
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Program 3 -->
-            <div class="col-md-6 col-lg-4">
-
-                <div class="card program-card shadow-sm">
-
-                    <div class="card-body">
-
-                        <span class="badge text-bg-warning mb-3">
-                            All Levels
-                        </span>
-
-                        <h5 class="card-title">Fat Loss Program</h5>
-
-                        <p class="card-text">
-                            A balanced workout program that combines
-                            strength training and cardio.
-                        </p>
-
-                        <p>
-                            <strong>Duration:</strong> 5 Days / Week
-                        </p>
-
-                        <p>
-                            <strong>Level:</strong> All Levels
-                        </p>
-
-                        <a href="program.html?id=3" class="btn btn-gym">
-                            View Program
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
+        </section>
+        <p id="programCount" class="note" aria-live="polite"></p>
+        <div class="row g-4" id="programGrid"></div>
 
         <!-- Create Your Own Program -->
         <div class="text-center mt-5">
@@ -173,6 +68,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Our JavaScript file -->
+    <script src="exercises.js"></script>
     <script src="script.js"></script>
 
     <!-- Shared footer -->

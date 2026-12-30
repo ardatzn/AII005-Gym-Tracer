@@ -1,104 +1,22 @@
-body.gt-nav-page { margin: 0; }
-
-#gt-navbar {
-  box-sizing: border-box;
-  background: #111;
-  border-bottom: 2px solid #e50914;
-  color: #f5f5f5;
-  text-align: left;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
-  line-height: 1.4;
-}
-
-#gt-navbar .gt-navbar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  padding: 14px 20px;
-  margin: 0 auto;
-  max-width: 1440px;
-  box-sizing: border-box;
-}
-
-#gt-navbar .gt-nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 18px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  white-space: nowrap;
-  padding: 0;
-}
-
-#gt-navbar .gt-nav-brand img {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-}
-
-#gt-navbar .gt-nav-links {
-  display: flex;
-  flex: 1 1 600px;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-#gt-navbar a,
-#gt-navbar summary {
-  display: block;
-  margin: 0;
-  padding: 7px 9px;
-  color: #f5f5f5;
-  font-size: 14px;
-  font-weight: normal;
-  text-decoration: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-#gt-navbar .gt-nav-brand { font-size: 18px; font-weight: bold; }
-
-#gt-navbar a[aria-current="page"],
-#gt-navbar a:hover,
-#gt-navbar summary:hover {
-  background: #e50914;
-  color: #fff;
-}
-
-#gt-navbar a:focus-visible,
-#gt-navbar summary:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-#gt-navbar .gt-quick-start {
-  position: relative;
-}
-
-#gt-navbar .gt-quick-start div {
-  position: absolute;
-  z-index: 20;
-  top: 100%;
-  right: 0;
-  min-width: 110px;
-  background: #191919;
-  border: 1px solid #e50914;
-  border-radius: 5px;
-  padding: 4px;
-}
-
-body.gt-home-layout { flex-direction: column; justify-content: flex-start; }
-#gt-navbar.gt-inset-home { align-self: stretch; margin: -20px -20px 20px; }
-#gt-navbar.gt-inset-dashboard, #gt-navbar.gt-inset-profile { margin: -30px -30px 30px; }
-#gt-navbar.gt-inset-analytics { margin: -40px -16px 40px; }
-
-@media (max-width: 600px) {
-  #gt-navbar.gt-inset-profile { margin: -15px -15px 15px; }
-  #gt-navbar .gt-navbar { padding: 12px; }
-  #gt-navbar .gt-nav-links a { flex: 1 1 100px; }
-  #gt-navbar .gt-quick-start div { right: auto; left: 0; }
+#gt-navbar { background:#151518; border-bottom:1px solid #343438; color:#f5f5f5; font: 15px Arial, sans-serif; position:relative; z-index:30; width:100%; align-self:stretch; }
+#gt-navbar .gt-navbar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 24px; max-width:1240px; margin:auto; }
+#gt-navbar .gt-nav-brand { display:flex; align-items:center; gap:9px; font-size:17px; font-weight:800; letter-spacing:1px; white-space:nowrap; padding:0; }
+#gt-navbar img { flex-shrink:0; width:34px; height:34px; }
+#gt-navbar .gt-nav-links { display:flex; align-items:center; gap:4px; }
+#gt-navbar a, #gt-navbar summary { color:#d5d5db; font-size:14px; font-weight:600; padding:9px 10px; text-decoration:none; margin:0; border-radius:7px; cursor:pointer; display:block; white-space:nowrap; }
+#gt-navbar a:hover, #gt-navbar summary:hover, #gt-navbar a[aria-current="page"], #gt-navbar .gt-active summary { color:#fff; background:#392026; }
+#gt-navbar .gt-nav-brand:hover { background:transparent; color:white; }
+#gt-navbar .gt-dropdown { position:relative; }
+#gt-navbar summary { list-style:none; }
+#gt-navbar summary::-webkit-details-marker { display:none; }
+#gt-navbar summary::after { content:" ▾"; font-size:11px; }
+#gt-navbar .gt-dropdown > div { position:absolute; top:100%; right:0; min-width:190px; padding:5px; background:#202024; border:1px solid #414147; border-radius:9px; box-shadow:0 12px 25px #0007; }
+#gt-navbar .gt-menu-toggle { display:none; }
+#gt-navbar :focus-visible { outline:2px solid #ff7078; outline-offset:3px; }
+@media(max-width:1020px) {
+  #gt-navbar .gt-navbar { flex-wrap:wrap; gap:12px; padding:12px 20px; }
+  #gt-navbar .gt-menu-toggle { display:block; background:#242428; color:#fff; width:auto; padding:8px 12px; border:1px solid #494950; border-radius:7px; margin:0; font:inherit; }
+  #gt-navbar .gt-nav-links { flex-direction:column; align-items:stretch; display:none; flex-basis:100%; }
+  #gt-navbar.gt-menu-open .gt-nav-links { display:flex; }
+  #gt-navbar .gt-dropdown > div { position:static; box-shadow:none; margin:4px 0 8px 12px; }
 }

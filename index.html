@@ -1,65 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-    content="width=device-width, initial-scale=1.0">
-
-    <title>Gym Tracker - Home</title>
-
-    <link rel="stylesheet" href="index.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Gym Tracer</title>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="theme.css">
   <script src="navbar.js" defer></script>
 </head>
-
-<body class="gt-home-layout gt-nav-page">
-
-    <!-- HEADER SECTION -->
-
-    <div id="gt-navbar" class="gt-inset-home"></div>
-
-
-    <!-- MAIN SECTION -->
-
-    <main class="home-container">
-
-        <section class="welcome">
-
-            <h1>Welcome to Gym Tracker!</h1>
-
-            <p>
-                Welcome to your personal fitness platform.
-                Track your workouts, monitor your progress
-                and achieve your fitness goals.
-            </p>
-
-           <form onsubmit="window.location.href='dashboard.html';return false;">
-  <input type="email" placeholder="Email" required
-         style="width:100%; padding:10px; margin-bottom:10px; box-sizing:border-box;">
-  <input type="password" placeholder="Password" required
-         style="width:100%; padding:10px; margin-bottom:10px; box-sizing:border-box;">
-  <button type="submit" style="width:100%; padding:10px;
-          background:#101215; color:rgb(213, 8, 8); border:0;">Log In</button>
-</form>
-
-        </section>
-
-
-     </main>
-
-
-    <!-- FOOTER SECTION -->
-
-    <footer class="footer">
-
-        <p>© 2026 Gym Tracker. All Rights Reserved.</p>
-
-    </footer>
-
+<body class="gt-nav-page">
+  <div id="gt-navbar"></div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="gt-eyebrow">Your personal training companion</span>
+        <h1>Train with purpose.<br>Track every step.</h1>
+        <p>Discover exercises, build your own workout plan and see your progress with Gym Tracer. Start with a program or create your own.</p>
+        <div class="gt-actions"><a class="gt-button" href="active-workout.html">Start Workout</a><a class="gt-button secondary" href="programs.html">Explore Programs</a></div>
+        <p class="gt-label">No account required. Your fitness data stays in this browser.</p>
+      </div>
+      <div class="hero-visual"><img src="logo.svg" alt=""><strong>GYM TRACER</strong><span>PLAN · TRAIN · PROGRESS</span><a class="gt-button secondary" href="dashboard.html">View Dashboard</a></div>
+    </section>
+    <h2 class="home-section-title">Make every session count</h2>
+    <div class="gt-grid">
+      <article class="feature-card"><span class="gt-eyebrow">01 / Discover</span><h2>Exercise Library</h2><p>Explore exercises by muscle group or equipment.</p><a href="exercises.html">Browse exercises →</a></article>
+      <article class="feature-card"><span class="gt-eyebrow">02 / Plan</span><h2>Program Builder</h2><p>Choose exercises, sets and repetitions for your own routine.</p><a href="builder.html">Create a program →</a></article>
+      <article class="feature-card"><span class="gt-eyebrow">03 / Progress</span><h2>Training Progress</h2><p>Review workouts, exercise results and weekly goals.</p><a href="progress.html">View progress →</a></article>
+    </div>
+  </main>
+  <script src="footer.js"></script>
 </body>
 </html>

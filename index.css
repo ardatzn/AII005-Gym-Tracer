@@ -1,83 +1,12 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body  {
-   min-height: 100vh; 
-   
-   background: linear-gradient(135deg, #080808, #0e0e0e); 
-  
-   display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    text-align: center;
-
-    padding: 20px
-}
-h2, h3 { color: rgb(3, 59, 31); }
-nav a { color: rgb(206, 15, 15); margin: 0 12px; }
-button { margin-bottom: 40px; }
-footer { margin-top: auto; text-align: center; }
-
-h1 {
-    color: rgb(198, 12, 12);
-    font-size: 45px;
-    margin-bottom: 20px;
-    font-weight: bold;
-}
-
-p {
-    color: #c50c12;
-    font-size: 18px;
-    margin-bottom: 30px;
-}
-
-a {
-    text-decoration: none;
-    display: inline-block;
-    margin: 10px;
-}
-
-button {
-    background: #111111;
-    color: rgb(184, 4, 4);
-    border: none;
-    padding: 15px 30px;
-    border-radius: 10px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    background: #161616;
-    transform: translateY(-3px);
-}
-
-a:last-child button {
-    background: #16a34a;
-}
-
-a:last-child button:hover {
-    background: #15803d;
-}
-
-@media (max-width: 600px) {
-    h1 {
-        font-size: 32px;
-    }
-
-    p {
-        font-size: 16px;
-    }
-
-    a {
-        display: block;
-    }
-}
+.hero { display:grid; grid-template-columns:1.3fr 1fr; gap:24px; align-items:stretch; padding:24px 0; }
+.hero-copy { padding:24px 0; }
+body.gt-nav-page .hero h1 { font-size:clamp(40px,6vw,66px); max-width:650px; line-height:1.05; margin:18px 0; letter-spacing:-2px; }
+.hero p { max-width:530px; line-height:1.7; color:#b1b1bd; font-size:17px; }
+.hero-visual { position:relative; min-height:300px; background:linear-gradient(140deg,#391b24,#1c1c21 75%); border:1px solid #654047; border-radius:16px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:18px; padding:24px; text-align:center; }
+.hero-visual img { width:92px; height:92px; }
+.hero-visual strong { font-size:24px; letter-spacing:1px; }
+.feature-card { padding:24px; background:#1c1c21; border:1px solid #34343b; border-radius:12px; }
+.feature-card h2 { font-size:20px; margin:12px 0; }
+.feature-card p { color:#b1b1bd; line-height:1.5; }
+.home-section-title { margin:36px 0 18px; }
+@media(max-width:720px) { .hero { grid-template-columns:1fr; } .hero-visual { min-height:180px; } }
