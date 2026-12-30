@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0e0e0f;
+    color: #b10505;
+    padding: 30px;
+}
+
+.dashboard {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #cd0a0a;
+}
+
+.subtitle {
+    color: #890a0a;
+    margin-bottom: 30px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgb(21, 20, 20);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(9, 9, 9, 0.824);
+}
+
+.card h3 {
+    color: #d00707;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #0d0d0d;
+}
+
+.progress-section {
+    background: rgb(16, 16, 16);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    background: #050505;
+    border-radius: 20px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 60%;
+    height: 100%;
+    background: #c60707dc;
+    border-radius: 20px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+button {
+    background: #0b0b0b;
+    color: rgb(9, 6, 6);
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #080808;
+}
+
+a {
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .buttons {
+        flex-direction: column;
+        .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #111;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+.navbar a {
+    color: white;
+    margin-left: 20px;
+}
+    }
+ }
